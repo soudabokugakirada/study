@@ -4,194 +4,552 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>방학 공부 플래너</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="공부 플래너">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="icon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans KR"', 'sans-serif'],
-                    },
-                    colors: {
-                        mint: {
-                            50: '#F2FBF9',
-                            100: '#DDF6F0',
-                            200: '#BCECE0',
-                            500: '#10B981',
-                            600: '#059669',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --theme-50: #F2FBF9;
+            --theme-100: #DDF6F0;
+            --theme-200: #BCECE0;
+            --theme-500: #10B981;
+            --theme-600: #059669;
+            --theme-rgb: 16, 185, 129;
+        }
         * {
             -webkit-tap-highlight-color: transparent;
+            font-family: 'Noto Sans KR', sans-serif;
         }
         body {
-            background-color: #F8FAFC;
-            color: #1E293B;
+            background-color: #F4F5F7;
+            color: #18181B;
         }
         ::-webkit-scrollbar {
             width: 0px;
+            height: 0px;
             background: transparent;
         }
+        .bg-theme-50 { background-color: var(--theme-50); }
+        .bg-theme-100 { background-color: var(--theme-100); }
+        .bg-theme-500 { background-color: var(--theme-500); }
+        .active\:bg-theme-600:active { background-color: var(--theme-600); }
+        .text-theme-500 { color: var(--theme-500); }
+        .text-theme-600 { color: var(--theme-600); }
+        .border-theme-200 { border-color: var(--theme-200); }
+        .border-theme-500 { border-color: var(--theme-500); }
+
+        .peer:checked ~ .peer-checked-theme {
+            border-color: var(--theme-500);
+            background-color: var(--theme-50);
+            color: var(--theme-600);
+        }
+
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid #D4D4D8;
+            border-radius: 6px;
+            background-color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
         .custom-checkbox:checked {
-            background-color: #10B981;
-            border-color: #10B981;
+            background-color: var(--theme-500);
+            border-color: var(--theme-500);
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            margin-bottom: 1px;
         }
         .custom-checkbox:checked + label {
             text-decoration: line-through;
-            color: #94A3B8;
+            color: #A1A1AA;
         }
     </style>
 </head>
 <body class="antialiased select-none">
 
-    <div class="max-w-md mx-auto min-h-screen bg-white border-x border-slate-100 flex flex-col relative pb-20">
+    <div class="max-w-md mx-auto min-h-screen bg-white sm:border-x sm:border-zinc-200 flex flex-col relative pb-24">
 
-        <header class="sticky top-0 z-20 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
-            <h1 class="text-lg font-bold tracking-tight text-slate-800">학습 계획표</h1>
-            <button id="openAddModalBtn" class="bg-mint-500 active:bg-mint-600 text-white text-sm font-medium px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
-                </svg>
-                <span>계획 추가</span>
-            </button>
+        <!-- 상단 미니멀 헤더 (D-Day 배지 + 목표 달성률 배지 + 통계 아이콘 + 설정 아이콘 + 계획 추가) -->
+        <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm px-4 pt-4 pb-3 flex items-center justify-between gap-1.5 border-b border-zinc-100">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <button id="headerDdayBadge" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-100 active:bg-zinc-200 text-xs font-bold text-zinc-800 truncate">
+                    <span class="w-1.5 h-1.5 rounded-full bg-theme-500 shrink-0"></span>
+                    <span id="ddayDisplayText" class="truncate">D-Day</span>
+                </button>
+                <button id="headerRateBadge" type="button" class="inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-extrabold transition-colors shrink-0 border border-zinc-200/60">
+                    <span id="headerRateText">0%</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- 통계 아이콘 버튼 -->
+                <button id="openStatsBtn" type="button" aria-label="통계" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
+                    </svg>
+                </button>
+                <!-- 설정 아이콘 버튼 -->
+                <button id="openSettingsBtn" type="button" aria-label="설정" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+                <button id="openAddModalBtn" type="button" class="bg-theme-500 active:bg-theme-600 text-white text-xs font-bold px-3 py-2 rounded-full transition-colors flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                    </svg>
+                    <span>계획 추가</span>
+                </button>
+            </div>
         </header>
 
-        <section class="px-4 pt-4 pb-2 bg-white">
-            <div class="flex items-center justify-between mb-4 px-1">
-                <button id="prevMonthBtn" class="p-2 text-slate-500 hover:text-mint-600 rounded-lg active:bg-mint-50">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
-                    </svg>
-                </button>
-                <div class="flex items-center gap-2">
-                    <span id="currentMonthYear" class="text-base font-bold text-slate-800">2026년 12월</span>
-                    <button id="todayBtn" class="text-xs font-medium text-mint-600 bg-mint-50 px-2 py-1 rounded-md">오늘</button>
+        <!-- 달력 뷰 섹션 -->
+        <div id="calendarViewContainer">
+            <section class="px-5 pt-4 pb-2">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p id="currentYearLabel" class="text-[11px] font-semibold text-zinc-400 tracking-wider">2026</p>
+                        <h2 id="currentMonthTitle" class="text-2xl font-extrabold tracking-tight text-zinc-900">12월</h2>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="todayBtn" type="button" class="text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 px-3 py-1.5 rounded-full">오늘</button>
+                        <button id="prevMonthBtn" type="button" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+                            </svg>
+                        </button>
+                        <button id="nextMonthBtn" type="button" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
-                <button id="nextMonthBtn" class="p-2 text-slate-500 hover:text-mint-600 rounded-lg active:bg-mint-50">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
-                    </svg>
+
+                <!-- 요일 헤더 -->
+                <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-zinc-400 mb-2">
+                    <div class="text-rose-400">SUN</div>
+                    <div>MON</div>
+                    <div>TUE</div>
+                    <div>WED</div>
+                    <div>THU</div>
+                    <div>FRI</div>
+                    <div class="text-blue-400">SAT</div>
+                </div>
+
+                <!-- 타일형 달력 그리드 -->
+                <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+                <!-- 공부시간 농도 범례 -->
+                <div class="flex items-center justify-end gap-1.5 mt-2.5 px-1">
+                    <span class="text-[10px] text-zinc-400 font-medium">공부시간</span>
+                    <span class="w-2.5 h-2.5 rounded-xs border border-zinc-200 bg-white"></span>
+                    <span class="w-2.5 h-2.5 rounded-xs" style="background-color: rgba(var(--theme-rgb), 0.14)"></span>
+                    <span class="w-2.5 h-2.5 rounded-xs" style="background-color: rgba(var(--theme-rgb), 0.30)"></span>
+                    <span class="w-2.5 h-2.5 rounded-xs" style="background-color: rgba(var(--theme-rgb), 0.52)"></span>
+                    <span class="w-2.5 h-2.5 rounded-xs" style="background-color: rgba(var(--theme-rgb), 0.82)"></span>
+                </div>
+
+                <!-- 과목 필터 칩 (전체 + 사용자 추가 과목 + '+' 버튼) -->
+                <div id="subjectFilterBar" class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-1"></div>
+            </section>
+
+            <!-- 선택된 날짜 상세 영역 -->
+            <section class="mt-2 bg-zinc-50/70 border-t border-zinc-100 px-5 pt-4 pb-6 flex-1 rounded-t-3xl">
+                <div class="flex items-center justify-between mb-3.5">
+                    <div class="flex items-baseline gap-2">
+                        <h3 id="selectedDateNum" class="text-2xl font-extrabold text-zinc-900">11</h3>
+                        <span id="selectedDateSub" class="text-xs font-semibold text-zinc-500">12월 금요일</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="openStudyTimeBtn" type="button" class="text-xs font-bold text-theme-600 bg-theme-50 border border-theme-200 active:bg-theme-100 px-3 py-1.5 rounded-full">
+                            <span id="dailyStudyTimeBadge">0시간 0분</span>
+                        </button>
+                        <button id="openSingleTodoBtn" type="button" class="text-xs font-bold text-zinc-700 bg-white border border-zinc-200 active:bg-zinc-100 px-3 py-1.5 rounded-full">
+                            + To-do
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 할 일 카드 목록 -->
+                <div id="dailyTaskList" class="space-y-2.5"></div>
+
+                <!-- 오늘의 한 줄 메모 / 회고 -->
+                <div class="mt-5 bg-white border border-zinc-200/80 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold text-zinc-700">오늘의 한 줄 메모</span>
+                        <span id="memoSavedIndicator" class="text-[11px] font-medium text-theme-600 opacity-0 transition-opacity">저장됨</span>
+                    </div>
+                    <textarea id="dailyMemoInput" rows="2" placeholder="오늘 공부한 내용이나 내일 주의할 점을 간단히 남겨보세요" class="w-full text-xs text-zinc-700 placeholder-zinc-400 bg-transparent resize-none focus:outline-none leading-relaxed"></textarea>
+                </div>
+            </section>
+        </div>
+
+        <!-- 전체 교재·인강 관리 뷰 -->
+        <section id="plansView" class="hidden flex-1 px-5 py-5 bg-white">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-zinc-900">전체 교재 · 인강</h2>
+                    <p id="totalPlansCount" class="text-xs text-zinc-400 mt-0.5">등록된 계획 0개</p>
+                </div>
+                <button id="openBackupModalBtn" type="button" class="text-xs font-semibold text-zinc-700 bg-zinc-100 active:bg-zinc-200 px-3 py-1.5 rounded-full">
+                    백업 · 복구
                 </button>
             </div>
 
-            <div class="grid grid-cols-7 text-center text-xs font-semibold text-slate-400 mb-2">
-                <div class="text-rose-400">일</div>
-                <div>월</div>
-                <div>화</div>
-                <div>수</div>
-                <div>목</div>
-                <div>금</div>
-                <div class="text-blue-400">토</div>
-            </div>
+            <div id="plansSubjectFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-2"></div>
 
-            <div id="calendarGrid" class="grid grid-cols-7 gap-1 text-center"></div>
-        </section>
-
-        <div class="h-2 bg-slate-50 border-y border-slate-100 my-2"></div>
-
-        <section class="flex-1 px-5 py-3">
-            <div class="flex items-center justify-between mb-3">
-                <h2 id="selectedDateTitle" class="text-base font-bold text-slate-800">12월 11일 (금)</h2>
-                <span id="dailyProgress" class="text-xs font-semibold text-mint-600 bg-mint-50 px-2.5 py-1 rounded-full">0 / 0 완료</span>
-            </div>
-
-            <div id="dailyTaskList" class="space-y-2.5"></div>
-        </section>
-
-        <nav class="fixed bottom-0 max-w-md w-full bg-white border-t border-slate-100 flex">
-            <button id="tabCalendar" class="flex-1 py-3.5 text-center text-sm font-bold text-mint-600 border-t-2 border-mint-500">
-                달력 보기
-            </button>
-            <button id="tabPlans" class="flex-1 py-3.5 text-center text-sm font-medium text-slate-400 border-t-2 border-transparent">
-                전체 교재·인강
-            </button>
-        </nav>
-
-        <section id="plansView" class="hidden flex-1 px-5 py-4 bg-white">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-base font-bold text-slate-800">등록된 교재 및 인강</h2>
-                <span id="totalPlansCount" class="text-xs font-medium text-slate-400">총 0개</span>
-            </div>
             <div id="allPlansList" class="space-y-3"></div>
         </section>
 
+        <!-- 하단 네비게이션 바 -->
+        <nav class="fixed bottom-0 max-w-md w-full bg-white/95 backdrop-blur-sm border-t border-zinc-100 flex z-20">
+            <button id="tabCalendar" type="button" class="flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
+                </svg>
+                <span class="text-[11px]">달력</span>
+            </button>
+            <button id="tabPlans" type="button" class="flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+                </svg>
+                <span class="text-[11px]">교재 · 인강</span>
+            </button>
+        </nav>
+
     </div>
 
-    <div id="addPlanModal" class="fixed inset-0 z-50 bg-slate-900/40 hidden flex items-end sm:items-center justify-center">
-        <div class="bg-white w-full max-w-md rounded-t-2xl sm:rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-                <h3 class="text-base font-bold text-slate-800">새 학습 계획 추가</h3>
-                <button id="closeModalBtn" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- 과목 추가/관리 모달 -->
+    <div id="subjectModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 class="text-base font-extrabold text-zinc-900">과목 추가 및 관리</h3>
+                <button id="closeSubjectModalBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="addSubjectForm" class="flex gap-2 mb-4">
+                <input type="text" id="newSubjectInput" maxlength="12" required placeholder="추가할 과목명 입력 (예: 수학, 생명과학)" class="flex-1 px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                <button type="submit" class="px-4 py-2.5 bg-theme-500 active:bg-theme-600 text-white text-xs font-bold rounded-xl shrink-0">
+                    추가
+                </button>
+            </form>
+            <div>
+                <p class="text-[11px] font-bold text-zinc-400 mb-2">등록된 과목 목록</p>
+                <div id="customSubjectsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 오늘의 총 공부시간 입력 모달 -->
+    <div id="studyTimeModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 id="studyTimeModalTitle" class="text-base font-extrabold text-zinc-900">총 공부시간 기록</h3>
+                <button id="closeStudyTimeBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="studyTimeForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">시간</label>
+                        <div class="relative">
+                            <input type="number" id="studyHoursInput" min="0" max="24" value="0" required class="w-full px-3.5 py-2.5 text-base font-extrabold text-zinc-900 border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">시간</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">분</label>
+                        <div class="relative">
+                            <input type="number" id="studyMinutesInput" min="0" max="59" value="0" required class="w-full px-3.5 py-2.5 text-base font-extrabold text-zinc-900 border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">분</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" data-add-min="30" class="quick-time-btn flex-1 py-2 text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 rounded-xl">+30분</button>
+                    <button type="button" data-add-min="60" class="quick-time-btn flex-1 py-2 text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 rounded-xl">+1시간</button>
+                    <button type="button" data-add-min="120" class="quick-time-btn flex-1 py-2 text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 rounded-xl">+2시간</button>
+                    <button type="button" id="resetStudyTimeBtn" class="py-2 px-3 text-xs font-semibold text-rose-500 bg-rose-50 rounded-xl">초기화</button>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-theme-500 active:bg-theme-600 text-white text-sm font-bold rounded-xl">
+                    저장하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 통계 모달 -->
+    <div id="statsModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 class="text-base font-extrabold text-zinc-900">학습 통계 및 목표</h3>
+                <button id="closeStatsBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-4 rounded-2xl bg-theme-50 border border-theme-200">
+                        <p class="text-[11px] font-bold text-theme-600 mb-1">이번 주 공부시간</p>
+                        <p id="statWeekTime" class="text-lg font-extrabold text-zinc-900">0시간 0분</p>
+                        <p id="statWeekAvg" class="text-[11px] text-zinc-500 mt-1">일 평균 0분</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80">
+                        <p id="statMonthLabel" class="text-[11px] font-bold text-zinc-500 mb-1">12월 공부시간</p>
+                        <p id="statMonthTime" class="text-lg font-extrabold text-zinc-900">0시간 0분</p>
+                        <p id="statMonthDays" class="text-[11px] text-zinc-500 mt-1">기록일 0일</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-zinc-800">목표 공부시간 설정</h4>
+                        <span id="goalSavedMsg" class="text-[11px] font-bold text-theme-600 opacity-0 transition-opacity">저장됨</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-zinc-500 mb-1">이번 주 목표 (시간)</label>
+                            <div class="relative">
+                                <input type="number" id="weekGoalHoursInput" min="0" max="168" placeholder="예: 35" class="w-full px-3 py-2 text-sm font-bold text-zinc-900 bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-zinc-400">시간</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label id="monthGoalLabel" class="block text-[11px] font-semibold text-zinc-500 mb-1">이번 달 목표 (시간)</label>
+                            <div class="relative">
+                                <input type="number" id="monthGoalHoursInput" min="0" max="744" placeholder="예: 150" class="w-full px-3 py-2 text-sm font-bold text-zinc-900 bg-white border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-zinc-400">시간</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="saveGoalHoursBtn" class="w-full py-2.5 bg-zinc-900 active:bg-zinc-800 text-white text-xs font-bold rounded-xl">
+                        목표 시간 적용하기
+                    </button>
+                </div>
+
+                <div class="p-4 rounded-2xl border border-zinc-200/80 bg-white space-y-3.5">
+                    <h4 class="text-xs font-extrabold text-zinc-800">목표 달성률</h4>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-zinc-600">이번 주 목표시간 달성률</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="statWeekGoalRatio" class="text-[11px] text-zinc-400">0h / 0h</span>
+                                <span id="statWeekGoalPercent" class="font-extrabold text-theme-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                            <div id="statWeekGoalBar" class="h-full bg-theme-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span id="statMonthGoalTitle" class="font-semibold text-zinc-600">12월 목표시간 달성률</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="statMonthGoalRatio" class="text-[11px] text-zinc-400">0h / 0h</span>
+                                <span id="statMonthGoalPercent" class="font-extrabold text-theme-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                            <div id="statMonthGoalBar" class="h-full bg-theme-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-zinc-100">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-semibold text-zinc-600">이번 주 계획 달성률</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="statWeekRateCount" class="text-[11px] text-zinc-400">0 / 0</span>
+                                <span id="statWeekRatePercent" class="font-extrabold text-theme-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                            <div id="statWeekRateBar" class="h-full bg-theme-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span id="statMonthRateLabel" class="font-semibold text-zinc-600">12월 계획 달성률</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="statMonthRateCount" class="text-[11px] text-zinc-400">0 / 0</span>
+                                <span id="statMonthRatePercent" class="font-extrabold text-theme-600">0%</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                            <div id="statMonthRateBar" class="h-full bg-theme-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 설정 모달 -->
+    <div id="settingsModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 class="text-base font-extrabold text-zinc-900">설정</h3>
+                <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-700 mb-2">테마 색상</label>
+                    <div id="themeColorGrid" class="grid grid-cols-5 gap-2">
+                        <button type="button" data-theme="mint" class="theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200">
+                            <span class="w-7 h-7 rounded-full bg-[#10B981]"></span>
+                            <span class="text-[11px] font-semibold text-zinc-700">민트</span>
+                        </button>
+                        <button type="button" data-theme="sky" class="theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200">
+                            <span class="w-7 h-7 rounded-full bg-[#0EA5E9]"></span>
+                            <span class="text-[11px] font-semibold text-zinc-700">스카이</span>
+                        </button>
+                        <button type="button" data-theme="lavender" class="theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200">
+                            <span class="w-7 h-7 rounded-full bg-[#8B5CF6]"></span>
+                            <span class="text-[11px] font-semibold text-zinc-700">라벤더</span>
+                        </button>
+                        <button type="button" data-theme="coral" class="theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200">
+                            <span class="w-7 h-7 rounded-full bg-[#F43F5E]"></span>
+                            <span class="text-[11px] font-semibold text-zinc-700">코랄</span>
+                        </button>
+                        <button type="button" data-theme="mono" class="theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200">
+                            <span class="w-7 h-7 rounded-full bg-[#18181B]"></span>
+                            <span class="text-[11px] font-semibold text-zinc-700">블랙</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-zinc-100">
+                    <label class="block text-xs font-bold text-zinc-700 mb-2">D-Day 목표 설정</label>
+                    <div class="space-y-2.5">
+                        <input type="text" id="ddayTitleInput" placeholder="목표 이름 (예: 개학일, 모의고사)" class="w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                        <input type="date" id="ddayDateInput" class="w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800 bg-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" id="clearDdayBtn" class="py-3 text-xs font-bold text-zinc-600 bg-zinc-100 rounded-xl">디데이 해제</button>
+                    <button type="button" id="saveSettingsBtn" class="py-3 text-xs font-bold text-white bg-theme-500 rounded-xl">저장하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 계획 추가/수정 모달 -->
+    <div id="addPlanModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 id="planModalTitle" class="text-base font-extrabold text-zinc-900">새 학습 계획 추가</h3>
+                <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
 
             <form id="planForm" class="space-y-4">
+                <input type="hidden" id="editPlanId" value="">
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">분류</label>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="planType" value="문제지" class="peer sr-only" checked>
+                                <div class="peer-checked-theme text-center py-2 text-xs font-semibold rounded-xl border border-zinc-200 text-zinc-600 transition-colors">
+                                    문제지
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="planType" value="인강" class="peer sr-only">
+                                <div class="peer-checked-theme text-center py-2 text-xs font-semibold rounded-xl border border-zinc-200 text-zinc-600 transition-colors">
+                                    인강
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-zinc-700">과목</label>
+                            <button type="button" id="inlineAddSubjectBtn" class="text-[11px] font-bold text-theme-600">+ 과목 추가</button>
+                        </div>
+                        <select id="planSubject" class="w-full px-3 py-2 text-xs font-semibold border border-zinc-200 rounded-xl focus:outline-none bg-white text-zinc-800">
+                            <option value="">선택 안 함</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">분류</label>
+                    <label class="block text-xs font-bold text-zinc-700 mb-1.5">교재 / 인강명</label>
+                    <input type="text" id="planTitle" required placeholder="예: 수학의 정석, 국어 문학 개념완성" class="w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-700 mb-1.5">종료 설정 방식</label>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="cursor-pointer">
-                            <input type="radio" name="planType" value="문제지" class="peer sr-only" checked>
-                            <div class="text-center py-2.5 text-sm font-medium rounded-lg border border-slate-200 text-slate-600 peer-checked:border-mint-500 peer-checked:bg-mint-50 peer-checked:text-mint-600 transition-colors">
-                                문제지
+                            <input type="radio" name="endMode" value="total" class="peer sr-only" checked>
+                            <div class="peer-checked-theme text-center py-2 text-xs font-semibold rounded-xl border border-zinc-200 text-zinc-600">
+                                하루 분량으로 종료일 계산
                             </div>
                         </label>
                         <label class="cursor-pointer">
-                            <input type="radio" name="planType" value="인강" class="peer sr-only">
-                            <div class="text-center py-2.5 text-sm font-medium rounded-lg border border-slate-200 text-slate-600 peer-checked:border-mint-500 peer-checked:bg-mint-50 peer-checked:text-mint-600 transition-colors">
-                                인강
+                            <input type="radio" name="endMode" value="date" class="peer sr-only">
+                            <div class="peer-checked-theme text-center py-2 text-xs font-semibold rounded-xl border border-zinc-200 text-zinc-600">
+                                종료일로 하루 분량 계산
                             </div>
                         </label>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">교재 / 인강명</label>
-                    <input type="text" id="planTitle" required placeholder="예: 수학의 정석, 국어 문학 개념완성" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500">
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
+                <!-- 시작 번호 ~ 끝 번호(총 분량) -->
+                <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">시작일</label>
-                        <input type="date" id="startDate" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500 bg-white">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">시작 번호</label>
+                        <input type="number" id="startNumber" min="1" value="1" required class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">종료일</label>
-                        <input type="date" id="endDate" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500 bg-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">공부할 요일</label>
-                    <div class="grid grid-cols-7 gap-1.5" id="daySelector">
-                        <button type="button" data-day="1" class="day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600">월</button>
-                        <button type="button" data-day="2" class="day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600">화</button>
-                        <button type="button" data-day="3" class="day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600">수</button>
-                        <button type="button" data-day="4" class="day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600">목</button>
-                        <button type="button" data-day="5" class="day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600">금</button>
-                        <button type="button" data-day="6" class="day-btn py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-500">토</button>
-                        <button type="button" data-day="0" class="day-btn py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-500">일</button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">하루 목표 분량</label>
-                        <input type="number" id="dailyAmount" min="1" value="5" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">끝 번호 (총량)</label>
+                        <input type="number" id="totalEndNumber" min="1" value="30" required class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">단위</label>
-                        <select id="amountUnit" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500 bg-white">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">단위</label>
+                        <select id="amountUnit" class="w-full px-2.5 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none bg-white">
                             <option value="장">장</option>
                             <option value="쪽">쪽</option>
                             <option value="강">강</option>
@@ -202,41 +560,228 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">시작 페이지 / 강 번호</label>
-                    <input type="number" id="startNumber" min="1" value="1" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-mint-500">
+                    <label class="block text-xs font-bold text-zinc-700 mb-1.5">공부할 요일</label>
+                    <div class="grid grid-cols-7 gap-1.5" id="daySelector">
+                        <button type="button" data-day="1" class="day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600">월</button>
+                        <button type="button" data-day="2" class="day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600">화</button>
+                        <button type="button" data-day="3" class="day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600">수</button>
+                        <button type="button" data-day="4" class="day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600">목</button>
+                        <button type="button" data-day="5" class="day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600">금</button>
+                        <button type="button" data-day="6" class="day-btn py-2 text-xs font-bold rounded-xl border border-zinc-200 bg-white text-zinc-500">토</button>
+                        <button type="button" data-day="0" class="day-btn py-2 text-xs font-bold rounded-xl border border-zinc-200 bg-white text-zinc-500">일</button>
+                    </div>
                 </div>
 
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">시작일</label>
+                        <input type="date" id="startDate" required class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none bg-white">
+                    </div>
+                    <div id="dailyAmountContainer">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">하루 목표 분량</label>
+                        <input type="number" id="dailyAmount" min="1" value="5" class="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none">
+                    </div>
+                    <div id="endDateContainer" class="hidden">
+                        <label class="block text-xs font-bold text-zinc-700 mb-1.5">목표 종료일</label>
+                        <input type="date" id="endDate" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-xl focus:outline-none bg-white">
+                    </div>
+                </div>
+
+                <div id="autoCalcBox" class="p-3 rounded-xl bg-theme-50 border border-theme-200">
+                    <p id="autoEndPreview" class="text-xs font-bold text-theme-600">예상 완료일 계산 중...</p>
+                </div>
                 <p id="formError" class="text-xs text-rose-500 hidden"></p>
 
-                <button type="submit" class="w-full py-3 bg-mint-500 active:bg-mint-600 text-white text-sm font-bold rounded-lg transition-colors mt-2">
+                <button type="submit" id="submitPlanBtn" class="w-full py-3.5 bg-theme-500 active:bg-theme-600 text-white text-sm font-bold rounded-xl transition-colors mt-2">
                     달력에 반영하기
                 </button>
             </form>
         </div>
     </div>
 
-    <div id="deleteConfirmModal" class="fixed inset-0 z-50 bg-slate-900/40 hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-xs rounded-2xl p-5 text-center">
-            <h4 class="text-base font-bold text-slate-800 mb-2">계획 삭제</h4>
-            <p class="text-xs text-slate-500 mb-5">이 교재/인강의 모든 달력 일정이 삭제됩니다.</p>
+    <!-- 실제 학습량(초과/미달) 기록 모달 -->
+    <div id="actualLogModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <div>
+                    <h3 id="actualLogTitle" class="text-base font-extrabold text-zinc-900">오늘 학습량 기록</h3>
+                    <p id="actualLogSub" class="text-xs text-zinc-400 mt-0.5">계획 분량 대비 실제 진행량을 입력하세요</p>
+                </div>
+                <button id="closeActualLogBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="actualLogForm" class="space-y-4">
+                <input type="hidden" id="logPlanId" value="">
+                <input type="hidden" id="logDateStr" value="">
+                <input type="hidden" id="logPlannedAmount" value="0">
+
+                <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-zinc-500">오늘 계획 분량</span>
+                    <span id="logPlannedBadge" class="text-sm font-extrabold text-zinc-900">5장</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-700 mb-1.5">실제로 한 분량</label>
+                    <div class="relative">
+                        <input type="number" id="actualAmountInput" min="0" value="5" required class="w-full px-3.5 py-2.5 text-base font-extrabold text-zinc-900 border border-zinc-200 rounded-xl focus:outline-none focus:border-zinc-800">
+                        <span id="actualUnitSuffix" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">장</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="logMinusBtn" class="flex-1 py-2 text-xs font-bold text-rose-600 bg-rose-50 active:bg-rose-100 rounded-xl">-1 적게 함</button>
+                    <button type="button" id="logExactBtn" class="flex-1 py-2 text-xs font-bold text-zinc-700 bg-zinc-100 active:bg-zinc-200 rounded-xl">계획대로 함</button>
+                    <button type="button" id="logPlusBtn" class="flex-1 py-2 text-xs font-bold text-theme-600 bg-theme-50 active:bg-theme-100 rounded-xl">+1 더 함</button>
+                </div>
+
+                <p id="logDiffPreview" class="text-xs font-bold text-center text-zinc-500"></p>
+
+                <button type="submit" class="w-full py-3.5 bg-theme-500 active:bg-theme-600 text-white text-sm font-bold rounded-xl">
+                    진도 반영하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 단기 할 일 추가 모달 -->
+    <div id="singleTodoModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-4">
+                <h3 class="text-base font-extrabold text-zinc-900">To-do 추가</h3>
+                <button id="closeTodoModalBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="singleTodoForm" class="space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold text-zinc-700">과목</label>
+                        <button type="button" id="todoInlineAddSubjectBtn" class="text-[11px] font-bold text-theme-600">+ 과목 추가</button>
+                    </div>
+                    <select id="singleTodoSubject" class="w-full px-3 py-2 text-xs font-semibold border border-zinc-200 rounded-xl focus:outline-none bg-white text-zinc-800">
+                        <option value="">선택 안 함</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-700 mb-1.5">할 일 내용</label>
+                    <input type="text" id="singleTodoInput" required placeholder="예: 영단어 50개 암기, 모의고사 오답" class="w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-theme-500 active:bg-theme-600 text-white text-sm font-bold rounded-xl">
+                    추가하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 데이터 백업/복구 모달 -->
+    <div id="backupModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-100 mb-3">
+                <h4 class="text-base font-extrabold text-zinc-900">데이터 백업 및 복구</h4>
+                <button id="closeBackupModalBtn" type="button" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-500 mb-3">현재 저장된 계획을 코드로 복사해 보관하거나, 백업 코드를 붙여넣어 복구합니다.</p>
+            <textarea id="backupCodeArea" rows="4" placeholder="백업 코드를 복사하거나 여기에 붙여넣으세요" class="w-full p-3 text-xs border border-zinc-200 rounded-xl focus:outline-none mb-3 font-mono"></textarea>
+            <p id="backupStatusMsg" class="text-xs text-theme-600 font-medium mb-3 hidden"></p>
             <div class="grid grid-cols-2 gap-2">
-                <button id="cancelDeleteBtn" class="py-2.5 text-sm font-medium text-slate-600 bg-slate-100 rounded-lg">취소</button>
-                <button id="confirmDeleteBtn" class="py-2.5 text-sm font-bold text-white bg-rose-500 rounded-lg">삭제</button>
+                <button type="button" id="copyBackupBtn" class="py-2.5 text-xs font-bold text-theme-600 bg-theme-50 rounded-xl">현재 데이터 복사</button>
+                <button type="button" id="restoreBackupBtn" class="py-2.5 text-xs font-bold text-white bg-theme-500 rounded-xl">코드로 복구하기</button>
             </div>
         </div>
     </div>
 
+    <!-- 삭제 확인 모달 -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center">
+            <h4 class="text-base font-extrabold text-zinc-900 mb-2">계획 삭제</h4>
+            <p class="text-xs text-zinc-500 mb-5">이 교재/인강의 모든 달력 일정이 삭제됩니다.</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button id="cancelDeleteBtn" type="button" class="py-2.5 text-sm font-semibold text-zinc-600 bg-zinc-100 rounded-xl">취소</button>
+                <button id="confirmDeleteBtn" type="button" class="py-2.5 text-sm font-bold text-white bg-rose-500 rounded-xl">삭제</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 교재/인강 상세 분석 모달 (목록 카드 클릭 시 오픈) -->
+    <div id="planDetailModal" class="fixed inset-0 z-50 bg-zinc-900/40 hidden flex items-end sm:items-center justify-center">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-zinc-100 mb-4">
+                <div class="min-w-0 flex-1">
+                    <div id="detailBadgesRow" class="flex items-center flex-wrap gap-1.5 mb-1.5"></div>
+                    <h3 id="detailPlanTitle" class="text-lg font-extrabold text-zinc-900 truncate">교재명</h3>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="detailEditBtn" type="button" aria-label="수정" class="w-8 h-8 rounded-full bg-zinc-100 active:bg-zinc-200 flex items-center justify-center text-zinc-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                    </button>
+                    <button id="detailDeleteBtn" type="button" aria-label="삭제" class="w-8 h-8 rounded-full bg-rose-50 active:bg-rose-100 flex items-center justify-center text-rose-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                    </button>
+                    <button id="closeDetailModalBtn" type="button" aria-label="닫기" class="w-8 h-8 rounded-full bg-zinc-100 active:bg-zinc-200 flex items-center justify-center text-zinc-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="detailModalBody" class="space-y-4"></div>
+        </div>
+    </div>
+
     <script>
+        // --- 테마 팔레트 정의 ---
+        const THEMES = {
+            mint: { c50: '#F2FBF9', c100: '#DDF6F0', c200: '#BCECE0', c500: '#10B981', c600: '#059669', rgb: '16, 185, 129' },
+            sky: { c50: '#F0F9FF', c100: '#E0F2FE', c200: '#BAE6FD', c500: '#0EA5E9', c600: '#0284C7', rgb: '14, 165, 233' },
+            lavender: { c50: '#F5F3FF', c100: '#EDE9FE', c200: '#DDD6FE', c500: '#8B5CF6', c600: '#7C3AED', rgb: '139, 92, 246' },
+            coral: { c50: '#FFF1F2', c100: '#FFE4E6', c200: '#FECDD3', c500: '#F43F5E', c600: '#E11D48', rgb: '244, 63, 94' },
+            mono: { c50: '#F4F4F5', c100: '#E4E4E7', c200: '#D4D4D8', c500: '#18181B', c600: '#09090B', rgb: '24, 24, 27' }
+        };
+
+        // --- 상태 관리 ---
         let plans = JSON.parse(localStorage.getItem('studyPlans_v1')) || [];
         let completedTasks = JSON.parse(localStorage.getItem('completedTasks_v1')) || {};
+        let actualLogs = JSON.parse(localStorage.getItem('actualLogs_v1')) || {};
+        let singleTodos = JSON.parse(localStorage.getItem('singleTodos_v1')) || {};
+        let dailyMemos = JSON.parse(localStorage.getItem('dailyMemos_v1')) || {};
+        let studyMinutesMap = JSON.parse(localStorage.getItem('studyMinutes_v1')) || {};
+        let customSubjects = JSON.parse(localStorage.getItem('customSubjects_v1')) || [];
+        let studyGoals = JSON.parse(localStorage.getItem('studyGoals_v1')) || {
+            weekHours: 0,
+            monthHours: 0
+        };
+        let appSettings = JSON.parse(localStorage.getItem('studySettings_v1')) || {
+            theme: 'mint',
+            ddayTitle: '',
+            ddayDate: ''
+        };
 
         const today = new Date();
+        today.setHours(0, 0, 0, 0);
         let currentYear = today.getFullYear();
         let currentMonth = today.getMonth();
         let selectedDateStr = formatDate(today);
+        let activeSubjectFilter = '전체';
+        let plansSubjectFilter = '전체';
         let planToDeleteId = null;
+        let selectedDetailPlanId = null;
 
         const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+        const fullDayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 
         function formatDate(date) {
             const y = date.getFullYear();
@@ -250,55 +795,649 @@
             return new Date(y, m - 1, d);
         }
 
+        function formatMinutesToText(totalMins) {
+            const mins = Math.max(0, Math.round(totalMins || 0));
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return `${h}시간 ${m}분`;
+        }
+
         function saveState() {
             localStorage.setItem('studyPlans_v1', JSON.stringify(plans));
             localStorage.setItem('completedTasks_v1', JSON.stringify(completedTasks));
+            localStorage.setItem('actualLogs_v1', JSON.stringify(actualLogs));
+            localStorage.setItem('singleTodos_v1', JSON.stringify(singleTodos));
+            localStorage.setItem('dailyMemos_v1', JSON.stringify(dailyMemos));
+            localStorage.setItem('studyMinutes_v1', JSON.stringify(studyMinutesMap));
+            localStorage.setItem('customSubjects_v1', JSON.stringify(customSubjects));
+            localStorage.setItem('studyGoals_v1', JSON.stringify(studyGoals));
+            localStorage.setItem('studySettings_v1', JSON.stringify(appSettings));
         }
 
-        function getTasksForDate(dateStr) {
+        // --- 테마 & 디데이 + 달성률 배지 적용 ---
+        function applyTheme(themeKey) {
+            const t = THEMES[themeKey] || THEMES.mint;
+            const root = document.documentElement;
+            root.style.setProperty('--theme-50', t.c50);
+            root.style.setProperty('--theme-100', t.c100);
+            root.style.setProperty('--theme-200', t.c200);
+            root.style.setProperty('--theme-500', t.c500);
+            root.style.setProperty('--theme-600', t.c600);
+            root.style.setProperty('--theme-rgb', t.rgb);
+        }
+
+        function computeStatsData() {
+            const baseDate = parseDate(selectedDateStr);
+            const sunday = new Date(baseDate);
+            sunday.setDate(baseDate.getDate() - baseDate.getDay());
+
+            let weekMins = 0;
+            let weekTasksTotal = 0;
+            let weekTasksDone = 0;
+
+            for (let i = 0; i < 7; i++) {
+                const iter = new Date(sunday);
+                iter.setDate(sunday.getDate() + i);
+                const dStr = formatDate(iter);
+                weekMins += (studyMinutesMap[dStr] || 0);
+
+                const tasks = getTasksForDate(dStr, '전체');
+                weekTasksTotal += tasks.length;
+                weekTasksDone += tasks.filter(t => t.kind === 'todo' ? t.done : completedTasks[t.taskKey]).length;
+            }
+
+            const weekAvgMins = Math.round(weekMins / 7);
+            const weekTaskPercent = weekTasksTotal === 0 ? 0 : Math.round((weekTasksDone / weekTasksTotal) * 100);
+
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            let monthMins = 0;
+            let recordedDays = 0;
+            let monthTasksTotal = 0;
+            let monthTasksDone = 0;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dStr = formatDate(new Date(currentYear, currentMonth, day));
+                const mVal = studyMinutesMap[dStr] || 0;
+                if (mVal > 0) {
+                    monthMins += mVal;
+                    recordedDays++;
+                }
+                const tasks = getTasksForDate(dStr, '전체');
+                monthTasksTotal += tasks.length;
+                monthTasksDone += tasks.filter(t => t.kind === 'todo' ? t.done : completedTasks[t.taskKey]).length;
+            }
+
+            const monthTaskPercent = monthTasksTotal === 0 ? 0 : Math.round((monthTasksDone / monthTasksTotal) * 100);
+
+            const weekGoalMins = (studyGoals.weekHours || 0) * 60;
+            const monthGoalMins = (studyGoals.monthHours || 0) * 60;
+
+            const weekGoalPercent = weekGoalMins > 0 ? Math.min(100, Math.round((weekMins / weekGoalMins) * 100)) : null;
+            const monthGoalPercent = monthGoalMins > 0 ? Math.min(100, Math.round((monthMins / monthGoalMins) * 100)) : null;
+
+            let overallPercent = weekTaskPercent;
+            if (weekGoalPercent !== null && monthGoalPercent !== null) {
+                overallPercent = Math.round((weekGoalPercent + monthGoalPercent) / 2);
+            } else if (weekGoalPercent !== null) {
+                overallPercent = weekGoalPercent;
+            } else if (monthGoalPercent !== null) {
+                overallPercent = monthGoalPercent;
+            }
+
+            return {
+                weekMins,
+                weekAvgMins,
+                weekTasksTotal,
+                weekTasksDone,
+                weekTaskPercent,
+                monthMins,
+                recordedDays,
+                monthTasksTotal,
+                monthTasksDone,
+                monthTaskPercent,
+                weekGoalMins,
+                monthGoalMins,
+                weekGoalPercent: weekGoalPercent ?? 0,
+                monthGoalPercent: monthGoalPercent ?? 0,
+                overallPercent
+            };
+        }
+
+        function renderDdayAndRateHeader() {
+            const textEl = document.getElementById('ddayDisplayText');
+            if (!appSettings.ddayDate) {
+                textEl.textContent = 'D-Day';
+            } else {
+                const target = parseDate(appSettings.ddayDate);
+                const diffTime = target.getTime() - today.getTime();
+                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+                const title = appSettings.ddayTitle ? `${appSettings.ddayTitle} ` : '';
+
+                if (diffDays === 0) {
+                    textEl.textContent = `${title}D-Day`;
+                } else if (diffDays > 0) {
+                    textEl.textContent = `${title}D-${diffDays}`;
+                } else {
+                    textEl.textContent = `${title}D+${Math.abs(diffDays)}`;
+                }
+            }
+
+            const stats = computeStatsData();
+            const pct = stats.overallPercent;
+            const rateBadge = document.getElementById('headerRateBadge');
+            const rateText = document.getElementById('headerRateText');
+
+            rateText.textContent = `${pct}%`;
+
+            const alpha = pct <= 0 ? 0.06 : Math.min(0.92, 0.12 + (pct / 100) * 0.80);
+            rateBadge.style.backgroundColor = `rgba(var(--theme-rgb), ${alpha.toFixed(2)})`;
+            rateBadge.style.borderColor = `rgba(var(--theme-rgb), ${Math.min(1, alpha + 0.15).toFixed(2)})`;
+
+            if (pct >= 55) {
+                rateBadge.style.color = '#FFFFFF';
+            } else if (pct > 0) {
+                rateBadge.style.color = 'var(--theme-600)';
+            } else {
+                rateBadge.style.color = '#71717A';
+            }
+        }
+
+        // --- 시작일~종료일 사이 학습 요일 횟수 계산 ---
+        function countStudySessionsBetween(startDateStr, endDateStr, days, skipped = []) {
+            if (!days || days.length === 0 || startDateStr > endDateStr) return 0;
+            let iter = parseDate(startDateStr);
+            const end = parseDate(endDateStr);
+            let count = 0;
+            let safety = 0;
+            while (iter <= end && safety < 3650) {
+                const dStr = formatDate(iter);
+                if (days.includes(iter.getDay()) && !skipped.includes(dStr)) {
+                    count++;
+                }
+                iter.setDate(iter.getDate() + 1);
+                safety++;
+            }
+            return count;
+        }
+
+        // --- N번째 학습일 날짜 구하기 ---
+        function addStudySessionsFromDate(fromDateStr, days, sessionCount, skipped = []) {
+            if (!days || days.length === 0 || sessionCount <= 0) return fromDateStr;
+            let iter = parseDate(fromDateStr);
+            let count = 0;
+            let safety = 0;
+            while (count < sessionCount && safety < 3650) {
+                const dStr = formatDate(iter);
+                if (days.includes(iter.getDay()) && !skipped.includes(dStr)) {
+                    count++;
+                    if (count === sessionCount) return dStr;
+                }
+                iter.setDate(iter.getDate() + 1);
+                safety++;
+            }
+            return formatDate(iter);
+        }
+
+        function calculateAutoEndDate(startDateStr, days, startNum, totalEndNum, dailyAmount) {
+            if (!days || days.length === 0) return startDateStr;
+            const totalUnits = Math.max(1, totalEndNum - startNum + 1);
+            const neededSessions = Math.ceil(totalUnits / dailyAmount);
+            return addStudySessionsFromDate(startDateStr, days, neededSessions, []);
+        }
+
+        // --- 교재별 진도율, 지연 여부, 실제 속도 기반 완료 예측 및 조정 가이드 계산 ---
+        function getPlanAnalytics(plan) {
+            const start = parseDate(plan.startDate);
+            const end = parseDate(plan.endDate);
+            const skipped = plan.skippedDates || [];
+            const totalEnd = plan.totalEndNumber || (plan.startNumber + Math.max(1, countStudySessionsBetween(plan.startDate, plan.endDate, plan.days, skipped)) * plan.amount - 1);
+            const totalUnits = Math.max(1, totalEnd - plan.startNumber + 1);
+
+            let completedUnits = 0;
+            let expectedUnitsByToday = 0;
+            let activePastSessions = 0;
+            let remainingSessionsUntilEnd = 0;
+
+            let iter = new Date(start);
+            let simCursor = plan.startNumber;
+            let safety = 0;
+
+            while (iter <= end && safety < 3650) {
+                const dStr = formatDate(iter);
+                const isStudyDay = plan.days.includes(iter.getDay()) && !skipped.includes(dStr);
+
+                if (isStudyDay) {
+                    const key = `${dStr}_${plan.id}`;
+                    const hasCustomLog = actualLogs[key] !== undefined;
+                    const isChecked = !!completedTasks[key];
+
+                    let plannedForDay = plan.amount;
+                    if (simCursor <= totalEnd) {
+                        plannedForDay = Math.min(plan.amount, totalEnd - simCursor + 1);
+                    }
+
+                    if (iter <= today) {
+                        expectedUnitsByToday += plannedForDay;
+                    } else {
+                        remainingSessionsUntilEnd++;
+                    }
+
+                    if (hasCustomLog) {
+                        const logged = actualLogs[key];
+                        completedUnits += logged;
+                        simCursor += logged;
+                        activePastSessions++;
+                    } else if (isChecked) {
+                        completedUnits += plannedForDay;
+                        simCursor += plannedForDay;
+                        activePastSessions++;
+                    } else {
+                        if (iter < today) {
+                            activePastSessions++;
+                        } else {
+                            simCursor += plannedForDay;
+                        }
+                    }
+                }
+                iter.setDate(iter.getDate() + 1);
+                safety++;
+            }
+
+            Object.keys(actualLogs).forEach(k => {
+                if (k.endsWith(`_${plan.id}`)) {
+                    const dPart = k.split('_')[0];
+                    if (dPart > plan.endDate) {
+                        completedUnits += actualLogs[k];
+                        activePastSessions++;
+                    }
+                }
+            });
+
+            const cappedCompleted = Math.min(totalUnits, completedUnits);
+            const percent = Math.min(100, Math.round((cappedCompleted / totalUnits) * 100));
+            const remainingUnits = Math.max(0, totalUnits - cappedCompleted);
+
+            const diffUnits = cappedCompleted - Math.min(totalUnits, expectedUnitsByToday);
+            const isBehind = remainingUnits > 0 && diffUnits < 0;
+            const behindUnits = isBehind ? Math.abs(diffUnits) : 0;
+
+            const todayStr = formatDate(today);
+            const todayKey = `${todayStr}_${plan.id}`;
+            const isTodayStudyDay = today >= start && today <= end && plan.days.includes(today.getDay()) && !skipped.includes(todayStr);
+            const isTodayDone = !!completedTasks[todayKey] || actualLogs[todayKey] !== undefined;
+            const effectiveRemainingSessions = remainingSessionsUntilEnd + (isTodayStudyDay && !isTodayDone ? 1 : 0);
+
+            let recommendedDaily = plan.amount;
+            if (remainingUnits > 0) {
+                if (effectiveRemainingSessions > 0) {
+                    recommendedDaily = Math.ceil(remainingUnits / effectiveRemainingSessions);
+                } else {
+                    recommendedDaily = remainingUnits;
+                }
+            }
+
+            const avgActualPace = activePastSessions > 0 ? (cappedCompleted / activePastSessions) : plan.amount;
+            let predictedSessionsLeft = null;
+            let predictedEndDate = plan.endDate;
+
+            if (remainingUnits === 0) {
+                predictedSessionsLeft = 0;
+                predictedEndDate = '완료됨';
+            } else if (avgActualPace > 0) {
+                predictedSessionsLeft = Math.ceil(remainingUnits / avgActualPace);
+                const forecastStart = isTodayStudyDay && !isTodayDone ? todayStr : formatDate(new Date(today.getTime() + 86400000));
+                predictedEndDate = addStudySessionsFromDate(forecastStart, plan.days, predictedSessionsLeft, skipped);
+            }
+
+            return {
+                totalUnits,
+                completedUnits: cappedCompleted,
+                remainingUnits,
+                percent,
+                diffUnits,
+                isBehind,
+                behindUnits,
+                effectiveRemainingSessions,
+                recommendedDaily,
+                avgActualPace: Number(avgActualPace.toFixed(1)),
+                predictedSessionsLeft,
+                predictedEndDate,
+                hasStarted: activePastSessions > 0 && cappedCompleted > 0
+            };
+        }
+
+        // --- 특정 날짜의 할 일 목록 ---
+        function getTasksForDate(dateStr, subjectFilter = '전체') {
             const targetDate = parseDate(dateStr);
             const dayOfWeek = targetDate.getDay();
             const tasks = [];
 
             plans.forEach(plan => {
+                const planSub = plan.subject || '';
+                if (subjectFilter !== '전체' && planSub !== subjectFilter) return;
+
                 const start = parseDate(plan.startDate);
                 const end = parseDate(plan.endDate);
+                const skipped = plan.skippedDates || [];
 
-                if (targetDate >= start && targetDate <= end && plan.days.includes(dayOfWeek)) {
-                    let sessionCount = 0;
+                if (targetDate >= start && targetDate <= end && plan.days.includes(dayOfWeek) && !skipped.includes(dateStr)) {
+                    let currentCursor = plan.startNumber;
                     let iterDate = new Date(start);
-                    while (iterDate <= targetDate) {
-                        if (plan.days.includes(iterDate.getDay())) {
-                            sessionCount++;
+                    const totalEnd = plan.totalEndNumber || null;
+
+                    while (iterDate < targetDate) {
+                        const iterStr = formatDate(iterDate);
+                        if (plan.days.includes(iterDate.getDay()) && !skipped.includes(iterStr)) {
+                            const key = `${iterStr}_${plan.id}`;
+                            if (actualLogs[key] !== undefined) {
+                                currentCursor += actualLogs[key];
+                            } else if (completedTasks[key]) {
+                                currentCursor += plan.amount;
+                            } else if (iterDate >= today) {
+                                currentCursor += plan.amount;
+                            }
                         }
                         iterDate.setDate(iterDate.getDate() + 1);
                     }
 
-                    const rangeStart = plan.startNumber + (sessionCount - 1) * plan.amount;
-                    const rangeEnd = rangeStart + plan.amount - 1;
-                    const rangeText = plan.amount === 1 
-                        ? `${rangeStart}${plan.unit}` 
-                        : `${rangeStart}~${rangeEnd}${plan.unit} (${plan.amount}${plan.unit})`;
+                    const todayKey = `${dateStr}_${plan.id}`;
+                    const loggedVal = actualLogs[todayKey];
+
+                    if (totalEnd && currentCursor > totalEnd && loggedVal === undefined) {
+                        return;
+                    }
+
+                    const plannedAmt = totalEnd
+                        ? Math.max(1, Math.min(plan.amount, totalEnd - currentCursor + 1))
+                        : plan.amount;
+
+                    const displayAmt = loggedVal !== undefined ? loggedVal : plannedAmt;
+                    const rangeStart = currentCursor;
+                    let rangeEnd = rangeStart + Math.max(1, displayAmt) - 1;
+                    if (totalEnd && rangeEnd > totalEnd) rangeEnd = totalEnd;
+
+                    let rangeText = '';
+                    if (loggedVal !== undefined && loggedVal === 0) {
+                        rangeText = `0${plan.unit} 수행 (계획 ${plannedAmt}${plan.unit})`;
+                    } else {
+                        const baseRange = rangeStart >= rangeEnd
+                            ? `${rangeStart}${plan.unit}`
+                            : `${rangeStart}~${rangeEnd}${plan.unit}`;
+                        if (loggedVal !== undefined && loggedVal !== plannedAmt) {
+                            const diff = loggedVal - plannedAmt;
+                            const diffLabel = diff > 0 ? `+${diff}${plan.unit} 초과` : `${diff}${plan.unit} 미달`;
+                            rangeText = `${baseRange} · 실제 ${loggedVal}${plan.unit} (${diffLabel})`;
+                        } else {
+                            rangeText = `${baseRange} (${plannedAmt}${plan.unit})`;
+                        }
+                    }
 
                     tasks.push({
+                        kind: 'plan',
                         planId: plan.id,
+                        subject: planSub,
                         type: plan.type,
                         title: plan.title,
                         rangeText: rangeText,
-                        taskKey: `${dateStr}_${plan.id}`
+                        plannedAmount: plannedAmt,
+                        loggedAmount: loggedVal,
+                        unit: plan.unit,
+                        taskKey: todayKey
                     });
                 }
+            });
+
+            const dayTodos = singleTodos[dateStr] || [];
+            dayTodos.forEach(todo => {
+                const todoSub = todo.subject || '';
+                if (subjectFilter !== '전체' && todoSub !== subjectFilter) return;
+                tasks.push({
+                    kind: 'todo',
+                    todoId: todo.id,
+                    subject: todoSub,
+                    type: 'To-do',
+                    title: todo.text,
+                    rangeText: '',
+                    taskKey: `todo_${dateStr}_${todo.id}`,
+                    done: todo.done
+                });
             });
 
             return tasks;
         }
 
+        function postponePlanTask(planId, dateStr) {
+            const plan = plans.find(p => p.id === planId);
+            if (!plan) return;
+            if (!plan.skippedDates) plan.skippedDates = [];
+            if (!plan.skippedDates.includes(dateStr)) {
+                plan.skippedDates.push(dateStr);
+            }
+            let nextEnd = parseDate(plan.endDate);
+            nextEnd.setDate(nextEnd.getDate() + 1);
+            let safety = 0;
+            while (!plan.days.includes(nextEnd.getDay()) && safety < 14) {
+                nextEnd.setDate(nextEnd.getDate() + 1);
+                safety++;
+            }
+            plan.endDate = formatDate(nextEnd);
+            delete completedTasks[`${dateStr}_${plan.id}`];
+            delete actualLogs[`${dateStr}_${plan.id}`];
+
+            saveState();
+            renderAll();
+        }
+
+        function readjustPlanPace(planId) {
+            const plan = plans.find(p => p.id === planId);
+            if (!plan) return;
+            const analytics = getPlanAnalytics(plan);
+            if (analytics.recommendedDaily > 0) {
+                plan.amount = analytics.recommendedDaily;
+                saveState();
+                renderAll();
+            }
+        }
+
+        // --- 과목 선택 드롭다운 동기화 ---
+        function populateSubjectSelects(selectedVal1 = null, selectedVal2 = null) {
+            const selects = [
+                { el: document.getElementById('planSubject'), val: selectedVal1 },
+                { el: document.getElementById('singleTodoSubject'), val: selectedVal2 }
+            ];
+            selects.forEach(({ el, val }) => {
+                if (!el) return;
+                const currentVal = val !== null ? val : el.value;
+                el.innerHTML = `<option value="">선택 안 함</option>`;
+                customSubjects.forEach(sub => {
+                    const opt = document.createElement('option');
+                    opt.value = sub;
+                    opt.textContent = sub;
+                    el.appendChild(opt);
+                });
+                if (customSubjects.includes(currentVal)) {
+                    el.value = currentVal;
+                } else {
+                    el.value = '';
+                }
+            });
+        }
+
+        // --- 과목 필터 칩 렌더링 ---
+        function renderSubjectFilterChips() {
+            const bar = document.getElementById('subjectFilterBar');
+            bar.innerHTML = '';
+
+            const displayList = ['전체', ...customSubjects];
+            if (!displayList.includes(activeSubjectFilter)) {
+                activeSubjectFilter = '전체';
+            }
+
+            displayList.forEach(sub => {
+                const isActive = activeSubjectFilter === sub;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-colors border ${
+                    isActive
+                        ? 'bg-zinc-900 text-white border-zinc-900'
+                        : 'bg-white text-zinc-500 border-zinc-200 active:bg-zinc-50'
+                }`;
+                btn.textContent = sub;
+                btn.addEventListener('click', () => {
+                    activeSubjectFilter = sub;
+                    renderCalendar();
+                    renderSubjectFilterChips();
+                    renderDailyTasks();
+                });
+                bar.appendChild(btn);
+            });
+
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.ariaLabel = '과목 추가';
+            addBtn.className = 'w-7 h-7 rounded-full border border-zinc-200 bg-white text-zinc-600 active:bg-zinc-100 flex items-center justify-center shrink-0';
+            addBtn.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                </svg>
+            `;
+            addBtn.addEventListener('click', openSubjectModal);
+            bar.appendChild(addBtn);
+        }
+
+        // --- 과목 추가/관리 모달 제어 ---
+        const subjectModal = document.getElementById('subjectModal');
+        function renderCustomSubjectsInModal() {
+            const listEl = document.getElementById('customSubjectsList');
+            listEl.innerHTML = '';
+            if (customSubjects.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-zinc-400">추가된 과목이 없습니다</p>`;
+                return;
+            }
+            customSubjects.forEach(sub => {
+                const chip = document.createElement('div');
+                chip.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-100 text-xs font-bold text-zinc-800';
+                chip.innerHTML = `
+                    <span>${sub}</span>
+                    <button type="button" class="text-zinc-400 hover:text-rose-500">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                `;
+                chip.querySelector('button').addEventListener('click', () => {
+                    customSubjects = customSubjects.filter(s => s !== sub);
+                    if (activeSubjectFilter === sub) activeSubjectFilter = '전체';
+                    if (plansSubjectFilter === sub) plansSubjectFilter = '전체';
+                    saveState();
+                    renderCustomSubjectsInModal();
+                    populateSubjectSelects();
+                    renderAll();
+                });
+                listEl.appendChild(chip);
+            });
+        }
+
+        function openSubjectModal() {
+            document.getElementById('newSubjectInput').value = '';
+            renderCustomSubjectsInModal();
+            subjectModal.classList.remove('hidden');
+            document.getElementById('newSubjectInput').focus();
+        }
+
+        document.getElementById('closeSubjectModalBtn').addEventListener('click', () => {
+            subjectModal.classList.add('hidden');
+        });
+        document.getElementById('inlineAddSubjectBtn').addEventListener('click', openSubjectModal);
+        document.getElementById('todoInlineAddSubjectBtn').addEventListener('click', openSubjectModal);
+
+        document.getElementById('addSubjectForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('newSubjectInput').value.trim();
+            if (!val) return;
+            if (!customSubjects.includes(val)) {
+                customSubjects.push(val);
+                saveState();
+            }
+            document.getElementById('newSubjectInput').value = '';
+            renderCustomSubjectsInModal();
+            populateSubjectSelects(val, val);
+            renderAll();
+        });
+
+        // --- 공부시간 입력 모달 제어 ---
+        const studyTimeModal = document.getElementById('studyTimeModal');
+        document.getElementById('openStudyTimeBtn').addEventListener('click', () => {
+            const totalMins = studyMinutesMap[selectedDateStr] || 0;
+            const h = Math.floor(totalMins / 60);
+            const m = totalMins % 60;
+            const dateObj = parseDate(selectedDateStr);
+            document.getElementById('studyTimeModalTitle').textContent = `${dateObj.getMonth() + 1}월 ${dateObj.getDate()}일 총 공부시간`;
+            document.getElementById('studyHoursInput').value = h;
+            document.getElementById('studyMinutesInput').value = m;
+            studyTimeModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeStudyTimeBtn').addEventListener('click', () => {
+            studyTimeModal.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.quick-time-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const addMins = parseInt(btn.dataset.addMin, 10);
+                const curH = parseInt(document.getElementById('studyHoursInput').value, 10) || 0;
+                const curM = parseInt(document.getElementById('studyMinutesInput').value, 10) || 0;
+                let nextTotal = curH * 60 + curM + addMins;
+                if (nextTotal > 1440) nextTotal = 1440;
+                document.getElementById('studyHoursInput').value = Math.floor(nextTotal / 60);
+                document.getElementById('studyMinutesInput').value = nextTotal % 60;
+            });
+        });
+
+        document.getElementById('resetStudyTimeBtn').addEventListener('click', () => {
+            document.getElementById('studyHoursInput').value = 0;
+            document.getElementById('studyMinutesInput').value = 0;
+        });
+
+        document.getElementById('studyTimeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const h = Math.max(0, Math.min(24, parseInt(document.getElementById('studyHoursInput').value, 10) || 0));
+            const m = Math.max(0, Math.min(59, parseInt(document.getElementById('studyMinutesInput').value, 10) || 0));
+            const total = h * 60 + m;
+            if (total <= 0) {
+                delete studyMinutesMap[selectedDateStr];
+            } else {
+                studyMinutesMap[selectedDateStr] = total;
+            }
+            saveState();
+            studyTimeModal.classList.add('hidden');
+            renderCalendar();
+            renderDailyTasks();
+            renderDdayAndRateHeader();
+        });
+
+        // --- 공부시간 비례 배경색 계산 ---
+        function getStudyHeatmapStyle(mins) {
+            if (!mins || mins <= 0) return null;
+            let alpha = 0.14;
+            if (mins >= 480) alpha = 0.82;
+            else if (mins >= 300) alpha = 0.52;
+            else if (mins >= 120) alpha = 0.30;
+            else alpha = 0.14;
+
+            const isDarkBg = alpha >= 0.52;
+            return {
+                bg: `rgba(var(--theme-rgb), ${alpha})`,
+                isDarkBg
+            };
+        }
+
+        // --- 타일형 캘린더 렌더링 ---
         function renderCalendar() {
             const grid = document.getElementById('calendarGrid');
-            const monthYearLabel = document.getElementById('currentMonthYear');
+            document.getElementById('currentYearLabel').textContent = `${currentYear}`;
+            document.getElementById('currentMonthTitle').textContent = `${currentMonth + 1}월`;
             grid.innerHTML = '';
-
-            monthYearLabel.textContent = `${currentYear}년 ${currentMonth + 1}월`;
 
             const firstDay = new Date(currentYear, currentMonth, 1).getDay();
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -306,177 +1445,738 @@
 
             for (let i = 0; i < firstDay; i++) {
                 const emptyCell = document.createElement('div');
-                emptyCell.className = 'h-12';
+                emptyCell.className = 'h-16';
                 grid.appendChild(emptyCell);
             }
 
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateObj = new Date(currentYear, currentMonth, day);
                 const dateStr = formatDate(dateObj);
-                const dayTasks = getTasksForDate(dateStr);
+                const dayTasks = getTasksForDate(dateStr, activeSubjectFilter);
                 const isSelected = dateStr === selectedDateStr;
                 const isToday = dateStr === todayStr;
+                const hasTasks = dayTasks.length > 0;
+                const mins = studyMinutesMap[dateStr] || 0;
+                const heat = getStudyHeatmapStyle(mins);
 
                 const cell = document.createElement('button');
                 cell.type = 'button';
-                cell.className = `h-12 rounded-xl flex flex-col items-center justify-center relative transition-colors ${
-                    isSelected 
-                        ? 'bg-mint-500 text-white font-bold' 
-                        : isToday 
-                            ? 'bg-mint-50 text-mint-600 font-bold' 
-                            : 'hover:bg-slate-50 text-slate-700'
-                }`;
+
+                let borderClass = 'border border-zinc-100';
+                if (isSelected) {
+                    borderClass = 'border-2 border-zinc-900';
+                } else if (hasTasks || heat) {
+                    borderClass = 'border border-zinc-300/80';
+                }
+
+                const textColorClass = heat && heat.isDarkBg ? 'text-white' : 'text-zinc-800';
+                cell.className = `h-16 rounded-2xl p-1.5 flex flex-col items-start justify-between text-left transition-all overflow-hidden bg-white ${borderClass} ${textColorClass}`;
+
+                if (heat) {
+                    cell.style.backgroundColor = heat.bg;
+                }
+
+                const topRow = document.createElement('div');
+                topRow.className = 'w-full flex items-center justify-between';
 
                 const numSpan = document.createElement('span');
-                numSpan.className = 'text-sm leading-none';
+                numSpan.className = `text-xs font-extrabold leading-none ${
+                    heat && heat.isDarkBg
+                        ? 'text-white'
+                        : isToday
+                            ? 'text-theme-600'
+                            : 'text-zinc-800'
+                }`;
                 numSpan.textContent = day;
-                cell.appendChild(numSpan);
+                topRow.appendChild(numSpan);
 
-                if (dayTasks.length > 0) {
-                    const completedCount = dayTasks.filter(t => completedTasks[t.taskKey]).length;
-                    const allDone = completedCount === dayTasks.length;
-
-                    const dotContainer = document.createElement('div');
-                    dotContainer.className = 'flex gap-0.5 mt-1.5';
-
-                    const dot = document.createElement('span');
-                    dot.className = `w-1.5 h-1.5 rounded-full ${
-                        isSelected 
-                            ? 'bg-white' 
-                            : allDone 
-                                ? 'bg-slate-300' 
-                                : 'bg-mint-500'
-                    }`;
-                    dotContainer.appendChild(dot);
-                    cell.appendChild(dotContainer);
-                } else {
-                    const spacer = document.createElement('div');
-                    spacer.className = 'h-1.5 mt-1.5';
-                    cell.appendChild(spacer);
+                if (isToday) {
+                    const todayDot = document.createElement('span');
+                    todayDot.className = `w-1.5 h-1.5 rounded-full ${heat && heat.isDarkBg ? 'bg-white' : 'bg-theme-500'}`;
+                    topRow.appendChild(todayDot);
                 }
+
+                cell.appendChild(topRow);
+
+                const previewBox = document.createElement('div');
+                previewBox.className = 'w-full space-y-0.5 overflow-hidden';
+
+                if (hasTasks) {
+                    dayTasks.slice(0, 2).forEach(t => {
+                        const isDone = t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey];
+                        const line = document.createElement('div');
+                        const subTextClass = heat && heat.isDarkBg
+                            ? (isDone ? 'line-through text-white/60' : 'text-white font-semibold')
+                            : (isDone ? 'line-through text-zinc-400' : 'text-zinc-700 font-medium');
+                        const dotColorClass = heat && heat.isDarkBg
+                            ? 'bg-white'
+                            : (isDone ? 'bg-zinc-300' : 'bg-theme-500');
+
+                        line.className = `text-[9px] leading-tight truncate flex items-center gap-0.5 ${subTextClass}`;
+                        line.innerHTML = `<span class="w-1 h-1 rounded-xs shrink-0 ${dotColorClass}"></span><span class="truncate">${t.title}</span>`;
+                        previewBox.appendChild(line);
+                    });
+                    if (dayTasks.length > 2) {
+                        const more = document.createElement('div');
+                        more.className = `text-[8px] font-bold leading-none ${heat && heat.isDarkBg ? 'text-white/90' : 'text-theme-600'}`;
+                        more.textContent = `+${dayTasks.length - 2}`;
+                        previewBox.appendChild(more);
+                    }
+                }
+
+                cell.appendChild(previewBox);
 
                 cell.addEventListener('click', () => {
                     selectedDateStr = dateStr;
                     renderCalendar();
                     renderDailyTasks();
+                    renderDdayAndRateHeader();
                 });
 
                 grid.appendChild(cell);
             }
         }
 
+        // --- 실제 학습량(초과/미달) 모달 제어 ---
+        const actualLogModal = document.getElementById('actualLogModal');
+        function updateLogDiffPreview() {
+            const planned = parseInt(document.getElementById('logPlannedAmount').value, 10) || 0;
+            const actual = parseInt(document.getElementById('actualAmountInput').value, 10) || 0;
+            const unit = document.getElementById('actualUnitSuffix').textContent;
+            const diff = actual - planned;
+            const previewEl = document.getElementById('logDiffPreview');
+
+            if (diff === 0) {
+                previewEl.textContent = `목표 분량(${planned}${unit})과 동일하게 완료`;
+                previewEl.className = 'text-xs font-bold text-center text-zinc-500';
+            } else if (diff > 0) {
+                previewEl.textContent = `계획보다 ${diff}${unit} 더 함 (남은 일정 자동 당겨짐)`;
+                previewEl.className = 'text-xs font-bold text-center text-theme-600';
+            } else {
+                previewEl.textContent = `계획보다 ${Math.abs(diff)}${unit} 적게 함 (남은 진도에 반영됨)`;
+                previewEl.className = 'text-xs font-bold text-center text-rose-500';
+            }
+        }
+
+        function openActualLogModal(task) {
+            document.getElementById('logPlanId').value = task.planId;
+            document.getElementById('logDateStr').value = selectedDateStr;
+            document.getElementById('logPlannedAmount').value = task.plannedAmount;
+            document.getElementById('actualLogTitle').textContent = `${task.title} 학습량 기록`;
+            document.getElementById('logPlannedBadge').textContent = `${task.plannedAmount}${task.unit}`;
+            document.getElementById('actualUnitSuffix').textContent = task.unit;
+
+            const currentVal = task.loggedAmount !== undefined ? task.loggedAmount : task.plannedAmount;
+            document.getElementById('actualAmountInput').value = currentVal;
+            updateLogDiffPreview();
+            actualLogModal.classList.remove('hidden');
+        }
+
+        document.getElementById('closeActualLogBtn').addEventListener('click', () => {
+            actualLogModal.classList.add('hidden');
+        });
+        document.getElementById('actualAmountInput').addEventListener('input', updateLogDiffPreview);
+        document.getElementById('logMinusBtn').addEventListener('click', () => {
+            const input = document.getElementById('actualAmountInput');
+            input.value = Math.max(0, (parseInt(input.value, 10) || 0) - 1);
+            updateLogDiffPreview();
+        });
+        document.getElementById('logPlusBtn').addEventListener('click', () => {
+            const input = document.getElementById('actualAmountInput');
+            input.value = (parseInt(input.value, 10) || 0) + 1;
+            updateLogDiffPreview();
+        });
+        document.getElementById('logExactBtn').addEventListener('click', () => {
+            const planned = parseInt(document.getElementById('logPlannedAmount').value, 10) || 0;
+            document.getElementById('actualAmountInput').value = planned;
+            updateLogDiffPreview();
+        });
+
+        document.getElementById('actualLogForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const planId = document.getElementById('logPlanId').value;
+            const dateStr = document.getElementById('logDateStr').value;
+            const actualVal = Math.max(0, parseInt(document.getElementById('actualAmountInput').value, 10) || 0);
+            const key = `${dateStr}_${planId}`;
+
+            actualLogs[key] = actualVal;
+            if (actualVal > 0) {
+                completedTasks[key] = true;
+            } else {
+                delete completedTasks[key];
+            }
+
+            saveState();
+            actualLogModal.classList.add('hidden');
+            renderAll();
+        });
+
+        // --- 선택된 날짜 할 일, 공부시간 배지 및 한 줄 메모 렌더링 ---
         function renderDailyTasks() {
             const listContainer = document.getElementById('dailyTaskList');
-            const titleEl = document.getElementById('selectedDateTitle');
-            const progressEl = document.getElementById('dailyProgress');
+            const numEl = document.getElementById('selectedDateNum');
+            const subEl = document.getElementById('selectedDateSub');
+            const timeBadgeEl = document.getElementById('dailyStudyTimeBadge');
 
             const dateObj = parseDate(selectedDateStr);
             const m = dateObj.getMonth() + 1;
             const d = dateObj.getDate();
-            const dayName = dayNames[dateObj.getDay()];
-            titleEl.textContent = `${m}월 ${d}일 (${dayName})`;
+            const fullDay = fullDayNames[dateObj.getDay()];
 
-            const tasks = getTasksForDate(selectedDateStr);
-            const completedCount = tasks.filter(t => completedTasks[t.taskKey]).length;
-            progressEl.textContent = `${completedCount} / ${tasks.length} 완료`;
+            numEl.textContent = d;
+            subEl.textContent = `${m}월 ${fullDay}`;
+
+            const mins = studyMinutesMap[selectedDateStr] || 0;
+            timeBadgeEl.textContent = formatMinutesToText(mins);
+
+            const tasks = getTasksForDate(selectedDateStr, activeSubjectFilter);
 
             listContainer.innerHTML = '';
 
             if (tasks.length === 0) {
                 const emptyDiv = document.createElement('div');
-                emptyDiv.className = 'py-12 text-center border border-dashed border-slate-200 rounded-xl';
-                emptyDiv.innerHTML = `<p class="text-sm text-slate-400">일정이 없습니다</p>`;
+                emptyDiv.className = 'py-10 text-center bg-white border border-dashed border-zinc-200 rounded-2xl';
+                emptyDiv.innerHTML = `<p class="text-xs font-medium text-zinc-400">등록된 일정이 없습니다</p>`;
                 listContainer.appendChild(emptyDiv);
-                return;
+            } else {
+                tasks.forEach(task => {
+                    const isChecked = task.kind === 'todo' ? task.done : !!completedTasks[task.taskKey];
+
+                    const item = document.createElement('div');
+                    item.className = `p-3.5 rounded-2xl border transition-colors flex items-center gap-3 ${
+                        isChecked ? 'bg-zinc-100/70 border-zinc-100' : 'bg-white border-zinc-200/80'
+                    }`;
+
+                    const actionBtnHtml = task.kind === 'plan'
+                        ? `<div class="flex items-center gap-1 shrink-0">
+                            <button type="button" class="log-actual-btn text-[11px] font-bold text-theme-600 bg-theme-50 active:bg-theme-100 px-2.5 py-1 rounded-full border border-theme-200">기록</button>
+                            <button type="button" class="postpone-btn text-[11px] font-semibold text-zinc-500 active:bg-zinc-100 px-2.5 py-1 rounded-full border border-zinc-200">미루기</button>
+                           </div>`
+                        : `<button type="button" class="del-todo-btn p-1 text-zinc-300 hover:text-rose-500 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                           </button>`;
+
+                    const subjectBadgeHtml = task.subject
+                        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-theme-50 text-theme-600 shrink-0">${task.subject}</span>`
+                        : '';
+
+                    const isDiffLogged = task.kind === 'plan' && task.loggedAmount !== undefined && task.loggedAmount !== task.plannedAmount;
+                    const rangeColorClass = isDiffLogged
+                        ? (task.loggedAmount > task.plannedAmount ? 'text-theme-600' : 'text-rose-500')
+                        : 'text-theme-600';
+
+                    item.innerHTML = `
+                        <input type="checkbox" id="${task.taskKey}" class="custom-checkbox" ${isChecked ? 'checked' : ''}>
+                        <label for="${task.taskKey}" class="flex-1 cursor-pointer select-none min-w-0">
+                            <div class="flex items-center gap-1.5 ${task.rangeText ? 'mb-0.5' : ''}">
+                                ${subjectBadgeHtml}
+                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 shrink-0">${task.type}</span>
+                                <span class="text-sm font-bold text-zinc-800 truncate">${task.title}</span>
+                            </div>
+                            ${task.rangeText ? `<p class="text-xs font-semibold ${rangeColorClass}">${task.rangeText}</p>` : ''}
+                        </label>
+                        ${actionBtnHtml}
+                    `;
+
+                    const checkbox = item.querySelector('input');
+                    checkbox.addEventListener('change', (e) => {
+                        if (task.kind === 'todo') {
+                            const list = singleTodos[selectedDateStr] || [];
+                            const target = list.find(t => t.id === task.todoId);
+                            if (target) target.done = e.target.checked;
+                        } else {
+                            if (e.target.checked) {
+                                completedTasks[task.taskKey] = true;
+                                if (actualLogs[task.taskKey] === undefined) {
+                                    actualLogs[task.taskKey] = task.plannedAmount;
+                                }
+                            } else {
+                                delete completedTasks[task.taskKey];
+                                delete actualLogs[task.taskKey];
+                            }
+                        }
+                        saveState();
+                        renderCalendar();
+                        renderDailyTasks();
+                        renderDdayAndRateHeader();
+                    });
+
+                    if (task.kind === 'plan') {
+                        item.querySelector('.log-actual-btn').addEventListener('click', () => {
+                            openActualLogModal(task);
+                        });
+                        item.querySelector('.postpone-btn').addEventListener('click', () => {
+                            postponePlanTask(task.planId, selectedDateStr);
+                        });
+                    } else {
+                        item.querySelector('.del-todo-btn').addEventListener('click', () => {
+                            singleTodos[selectedDateStr] = (singleTodos[selectedDateStr] || []).filter(t => t.id !== task.todoId);
+                            saveState();
+                            renderCalendar();
+                            renderDailyTasks();
+                            renderDdayAndRateHeader();
+                        });
+                    }
+
+                    listContainer.appendChild(item);
+                });
             }
 
-            tasks.forEach(task => {
-                const isChecked = !!completedTasks[task.taskKey];
-
-                const item = document.createElement('div');
-                item.className = `p-3.5 rounded-xl border transition-colors flex items-center gap-3 ${
-                    isChecked ? 'bg-slate-50 border-slate-100' : 'bg-white border-slate-200'
-                }`;
-
-                item.innerHTML = `
-                    <input type="checkbox" id="${task.taskKey}" class="custom-checkbox w-5 h-5 rounded border-slate-300 text-mint-500 focus:ring-0 cursor-pointer" ${isChecked ? 'checked' : ''}>
-                    <label for="${task.taskKey}" class="flex-1 cursor-pointer select-none">
-                        <div class="flex items-center gap-1.5 mb-0.5">
-                            <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded ${
-                                task.type === '인강' ? 'bg-mint-50 text-mint-600' : 'bg-slate-100 text-slate-600'
-                            }">${task.type}</span>
-                            <span class="text-sm font-bold text-slate-800">${task.title}</span>
-                        </div>
-                        <p class="text-xs font-medium text-mint-600">${task.rangeText}</p>
-                    </label>
-                `;
-
-                const checkbox = item.querySelector('input');
-                checkbox.addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        completedTasks[task.taskKey] = true;
-                    } else {
-                        delete completedTasks[task.taskKey];
-                    }
-                    saveState();
-                    renderCalendar();
-                    renderDailyTasks();
-                });
-
-                listContainer.appendChild(item);
-            });
+            const memoInput = document.getElementById('dailyMemoInput');
+            memoInput.value = dailyMemos[selectedDateStr] || '';
         }
 
+        // --- 통계 모달 렌더링 ---
+        function renderStatsModalContent() {
+            const s = computeStatsData();
+
+            document.getElementById('statWeekTime').textContent = formatMinutesToText(s.weekMins);
+            document.getElementById('statWeekAvg').textContent = `일 평균 ${formatMinutesToText(s.weekAvgMins)}`;
+
+            document.getElementById('statMonthLabel').textContent = `${currentMonth + 1}월 공부시간`;
+            document.getElementById('statMonthTime').textContent = formatMinutesToText(s.monthMins);
+            document.getElementById('statMonthDays').textContent = `기록일 ${s.recordedDays}일`;
+
+            document.getElementById('monthGoalLabel').textContent = `${currentMonth + 1}월 목표 (시간)`;
+            document.getElementById('weekGoalHoursInput').value = studyGoals.weekHours || '';
+            document.getElementById('monthGoalHoursInput').value = studyGoals.monthHours || '';
+
+            const curWeekH = (s.weekMins / 60).toFixed(1).replace(/\.0$/, '');
+            const goalWeekH = studyGoals.weekHours || 0;
+            document.getElementById('statWeekGoalRatio').textContent = `${curWeekH}시간 / ${goalWeekH}시간`;
+            document.getElementById('statWeekGoalPercent').textContent = `${s.weekGoalPercent}%`;
+            document.getElementById('statWeekGoalBar').style.width = `${s.weekGoalPercent}%`;
+
+            const curMonthH = (s.monthMins / 60).toFixed(1).replace(/\.0$/, '');
+            const goalMonthH = studyGoals.monthHours || 0;
+            document.getElementById('statMonthGoalTitle').textContent = `${currentMonth + 1}월 목표시간 달성률`;
+            document.getElementById('statMonthGoalRatio').textContent = `${curMonthH}시간 / ${goalMonthH}시간`;
+            document.getElementById('statMonthGoalPercent').textContent = `${s.monthGoalPercent}%`;
+            document.getElementById('statMonthGoalBar').style.width = `${s.monthGoalPercent}%`;
+
+            document.getElementById('statWeekRateCount').textContent = `${s.weekTasksDone} / ${s.weekTasksTotal}`;
+            document.getElementById('statWeekRatePercent').textContent = `${s.weekTaskPercent}%`;
+            document.getElementById('statWeekRateBar').style.width = `${s.weekTaskPercent}%`;
+
+            document.getElementById('statMonthRateLabel').textContent = `${currentMonth + 1}월 계획 달성률`;
+            document.getElementById('statMonthRateCount').textContent = `${s.monthTasksDone} / ${s.monthTasksTotal}`;
+            document.getElementById('statMonthRatePercent').textContent = `${s.monthTaskPercent}%`;
+            document.getElementById('statMonthRateBar').style.width = `${s.monthTaskPercent}%`;
+        }
+
+        function openStatsModal() {
+            renderStatsModalContent();
+            document.getElementById('statsModal').classList.remove('hidden');
+        }
+
+        document.getElementById('openStatsBtn').addEventListener('click', openStatsModal);
+        document.getElementById('headerRateBadge').addEventListener('click', openStatsModal);
+        document.getElementById('closeStatsBtn').addEventListener('click', () => {
+            document.getElementById('statsModal').classList.add('hidden');
+        });
+
+        let goalSavedTimer = null;
+        document.getElementById('saveGoalHoursBtn').addEventListener('click', () => {
+            const wHours = Math.max(0, parseFloat(document.getElementById('weekGoalHoursInput').value) || 0);
+            const mHours = Math.max(0, parseFloat(document.getElementById('monthGoalHoursInput').value) || 0);
+            studyGoals.weekHours = wHours;
+            studyGoals.monthHours = mHours;
+            saveState();
+            renderStatsModalContent();
+            renderDdayAndRateHeader();
+
+            const msg = document.getElementById('goalSavedMsg');
+            msg.classList.remove('opacity-0');
+            clearTimeout(goalSavedTimer);
+            goalSavedTimer = setTimeout(() => {
+                msg.classList.add('opacity-0');
+            }, 1200);
+        });
+
+        // --- 전체 교재·인강 뷰 렌더링 (깔끔한 요약 카드 + 클릭 시 상세 모달 오픈) ---
         function renderAllPlans() {
+            const filterBar = document.getElementById('plansSubjectFilterBar');
+            filterBar.innerHTML = '';
+
+            const displayList = ['전체', ...customSubjects];
+            if (!displayList.includes(plansSubjectFilter)) {
+                plansSubjectFilter = '전체';
+            }
+
+            displayList.forEach(sub => {
+                const isActive = plansSubjectFilter === sub;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-3 py-1.5 rounded-full text-xs font-bold shrink-0 border ${
+                    isActive
+                        ? 'bg-zinc-900 text-white border-zinc-900'
+                        : 'bg-white text-zinc-500 border-zinc-200'
+                }`;
+                btn.textContent = sub;
+                btn.addEventListener('click', () => {
+                    plansSubjectFilter = sub;
+                    renderAllPlans();
+                });
+                filterBar.appendChild(btn);
+            });
+
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'w-7 h-7 rounded-full border border-zinc-200 bg-white text-zinc-600 active:bg-zinc-100 flex items-center justify-center shrink-0';
+            addBtn.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                </svg>
+            `;
+            addBtn.addEventListener('click', openSubjectModal);
+            filterBar.appendChild(addBtn);
+
+            const filteredPlans = plansSubjectFilter === '전체'
+                ? plans
+                : plans.filter(p => (p.subject || '') === plansSubjectFilter);
+
             const list = document.getElementById('allPlansList');
             const countLabel = document.getElementById('totalPlansCount');
-            countLabel.textContent = `총 ${plans.length}개`;
+            countLabel.textContent = `등록된 계획 ${filteredPlans.length}개`;
             list.innerHTML = '';
 
-            if (plans.length === 0) {
+            if (filteredPlans.length === 0) {
                 list.innerHTML = `
-                    <div class="py-16 text-center border border-dashed border-slate-200 rounded-xl">
-                        <p class="text-sm text-slate-400">등록된 교재나 인강이 없습니다</p>
+                    <div class="py-16 text-center border border-dashed border-zinc-200 rounded-2xl">
+                        <p class="text-xs font-medium text-zinc-400">등록된 교재나 인강이 없습니다</p>
                     </div>
                 `;
                 return;
             }
 
-            plans.forEach(plan => {
-                const daysText = plan.days
-                    .sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b))
-                    .map(d => dayNames[d])
-                    .join(', ');
+            filteredPlans.forEach(plan => {
+                const info = getPlanAnalytics(plan);
+                const subBadgeHtml = plan.subject
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-50 text-theme-600 shrink-0">${plan.subject}</span>`
+                    : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-500 shrink-0">${plan.type}</span>`;
 
-                const card = document.createElement('div');
-                card.className = 'p-4 rounded-xl border border-slate-200 bg-white flex items-start justify-between gap-3';
+                const endDisplay = info.remainingUnits === 0
+                    ? '완료됨'
+                    : `${plan.endDate} 종료`;
+
+                const alertDotHtml = info.isBehind
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" title="진도 밀림"></span>`
+                    : '';
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'w-full text-left p-4 rounded-2xl border border-zinc-200/90 bg-white active:bg-zinc-50 transition-colors block';
                 card.innerHTML = `
-                    <div>
-                        <div class="flex items-center gap-1.5 mb-1">
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${
-                                plan.type === '인강' ? 'bg-mint-50 text-mint-600' : 'bg-slate-100 text-slate-600'
-                            }">${plan.type}</span>
-                            <h3 class="text-sm font-bold text-slate-800">${plan.title}</h3>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            ${subBadgeHtml}
+                            ${alertDotHtml}
+                            <h3 class="text-sm font-extrabold text-zinc-900 truncate">${plan.title}</h3>
                         </div>
-                        <p class="text-xs text-slate-500 mb-1">${plan.startDate} ~ ${plan.endDate}</p>
-                        <p class="text-xs font-medium text-mint-600">매주 ${daysText} · 하루 ${plan.amount}${plan.unit}</p>
+                        <div class="flex items-center gap-1 shrink-0 text-zinc-400">
+                            <span class="text-[11px] font-medium">${endDisplay}</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                            </svg>
+                        </div>
                     </div>
-                    <button type="button" data-id="${plan.id}" class="delete-plan-btn p-2 text-slate-400 hover:text-rose-500 rounded-lg">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
-                        </svg>
-                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex-1 h-1.5 bg-zinc-100 rounded-full overflow-hidden">
+                            <div class="h-full ${info.isBehind ? 'bg-rose-500' : 'bg-theme-500'} rounded-full transition-all" style="width: ${info.percent}%"></div>
+                        </div>
+                        <span class="text-xs font-extrabold ${info.isBehind ? 'text-rose-500' : 'text-theme-600'} shrink-0">${info.percent}%</span>
+                    </div>
                 `;
 
-                card.querySelector('.delete-plan-btn').addEventListener('click', () => {
-                    planToDeleteId = plan.id;
-                    document.getElementById('deleteConfirmModal').classList.remove('hidden');
+                card.addEventListener('click', () => {
+                    openPlanDetailModal(plan.id);
                 });
 
                 list.appendChild(card);
             });
         }
 
+        // --- 교재/인강 상세 모달 렌더링 ---
+        function openPlanDetailModal(planId) {
+            const plan = plans.find(p => p.id === planId);
+            if (!plan) return;
+            selectedDetailPlanId = planId;
+
+            const info = getPlanAnalytics(plan);
+            const daysText = plan.days
+                .sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b))
+                .map(d => dayNames[d])
+                .join(', ');
+
+            const badgesRow = document.getElementById('detailBadgesRow');
+            badgesRow.innerHTML = `
+                ${plan.subject ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-50 text-theme-600">${plan.subject}</span>` : ''}
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600">${plan.type}</span>
+                ${info.remainingUnits === 0
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-500 text-white">완강·완북</span>`
+                    : info.isBehind
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 border border-rose-200">${info.behindUnits}${plan.unit} 밀림</span>`
+                        : info.diffUnits > 0
+                            ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-50 text-theme-600">+${info.diffUnits}${plan.unit} 앞섬</span>`
+                            : ''}
+            `;
+
+            document.getElementById('detailPlanTitle').textContent = plan.title;
+
+            let paceForecastHtml = '';
+            if (info.remainingUnits === 0) {
+                paceForecastHtml = `<p class="text-xs font-bold text-theme-600">목표 분량을 모두 완료했습니다!</p>`;
+            } else {
+                const paceLabel = info.hasStarted
+                    ? `현재 평균 속도(회당 ${info.avgActualPace}${plan.unit}) 유지 시`
+                    : `계획 속도(회당 ${plan.amount}${plan.unit}) 유지 시`;
+                paceForecastHtml = `
+                    <p class="text-xs text-zinc-600 leading-relaxed">
+                        ${paceLabel}<br>
+                        <span class="font-extrabold text-zinc-900">앞으로 ${info.predictedSessionsLeft}회 (${info.predictedEndDate})</span> 완료 예상
+                    </p>
+                `;
+            }
+
+            let warningBoxHtml = '';
+            if (info.isBehind) {
+                const canAdjust = info.recommendedDaily > plan.amount && info.effectiveRemainingSessions > 0;
+                warningBoxHtml = `
+                    <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200/80 flex items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-rose-600">목표일보다 ${info.behindUnits}${plan.unit} 밀리고 있어요</p>
+                            <p class="text-[11px] text-rose-700 mt-1 leading-relaxed">
+                                ${info.effectiveRemainingSessions > 0
+                                    ? `목표일(${plan.endDate})까지 끝내려면 하루 <span class="font-extrabold underline">${info.recommendedDaily}${plan.unit}</span>씩 해야 해요`
+                                    : `목표 종료일이 지났습니다. 상단 연필 아이콘을 눌러 기간을 조정하세요`}
+                            </p>
+                        </div>
+                        ${canAdjust ? `<button type="button" id="detailReadjustBtn" aria-label="목표량 자동 조정" class="w-9 h-9 rounded-xl bg-rose-500 active:bg-rose-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"></path>
+                            </svg>
+                        </button>` : ''}
+                    </div>
+                `;
+            }
+
+            const body = document.getElementById('detailModalBody');
+            body.innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/70 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400 font-medium">학습 기간</span>
+                        <span class="font-bold text-zinc-800">${plan.startDate} ~ ${plan.endDate}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400 font-medium">요일 및 목표</span>
+                        <span class="font-bold text-theme-600">매주 ${daysText} · 하루 ${plan.amount}${plan.unit}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-400 font-medium">학습 범위</span>
+                        <span class="font-bold text-zinc-800">${plan.startNumber}${plan.unit} ~ ${plan.totalEndNumber || (plan.startNumber + info.totalUnits - 1)}${plan.unit} (총 ${info.totalUnits}${plan.unit})</span>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl border border-zinc-200/80 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-zinc-700">전체 진도율 (${info.completedUnits} / ${info.totalUnits}${plan.unit})</span>
+                        <span class="font-extrabold ${info.isBehind ? 'text-rose-500' : 'text-theme-600'}">${info.percent}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                        <div class="h-full ${info.isBehind ? 'bg-rose-500' : 'bg-theme-500'} rounded-full transition-all" style="width: ${info.percent}%"></div>
+                    </div>
+                    <div class="pt-1">${paceForecastHtml}</div>
+                </div>
+
+                ${warningBoxHtml}
+            `;
+
+            const readjustBtn = document.getElementById('detailReadjustBtn');
+            if (readjustBtn) {
+                readjustBtn.addEventListener('click', () => {
+                    readjustPlanPace(plan.id);
+                    openPlanDetailModal(plan.id);
+                });
+            }
+
+            document.getElementById('planDetailModal').classList.remove('hidden');
+        }
+
+        document.getElementById('closeDetailModalBtn').addEventListener('click', () => {
+            selectedDetailPlanId = null;
+            document.getElementById('planDetailModal').classList.add('hidden');
+        });
+
+        document.getElementById('detailEditBtn').addEventListener('click', () => {
+            const plan = plans.find(p => p.id === selectedDetailPlanId);
+            if (!plan) return;
+            document.getElementById('planDetailModal').classList.add('hidden');
+            openEditPlanModal(plan);
+        });
+
+        document.getElementById('detailDeleteBtn').addEventListener('click', () => {
+            if (!selectedDetailPlanId) return;
+            planToDeleteId = selectedDetailPlanId;
+            document.getElementById('planDetailModal').classList.add('hidden');
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        });
+
+        function renderAll() {
+            renderDdayAndRateHeader();
+            renderCalendar();
+            renderSubjectFilterChips();
+            renderDailyTasks();
+            renderAllPlans();
+        }
+
+        function openEditPlanModal(plan) {
+            document.getElementById('planModalTitle').textContent = '학습 계획 수정';
+            document.getElementById('submitPlanBtn').textContent = '수정 내용 반영하기';
+            document.getElementById('editPlanId').value = plan.id;
+
+            populateSubjectSelects(plan.subject || '');
+
+            document.querySelector(`input[name="planType"][value="${plan.type}"]`).checked = true;
+            document.getElementById('planTitle').value = plan.title;
+            document.getElementById('startDate').value = plan.startDate;
+            document.getElementById('endDate').value = plan.endDate;
+            document.getElementById('dailyAmount').value = plan.amount;
+            document.getElementById('amountUnit').value = plan.unit;
+            document.getElementById('startNumber').value = plan.startNumber;
+            document.getElementById('totalEndNumber').value = plan.totalEndNumber || (plan.startNumber + plan.amount * 10 - 1);
+
+            document.querySelector('input[name="endMode"][value="total"]').checked = true;
+            document.getElementById('dailyAmountContainer').classList.remove('hidden');
+            document.getElementById('endDateContainer').classList.add('hidden');
+
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                const d = parseInt(btn.dataset.day, 10);
+                if (plan.days.includes(d)) {
+                    btn.className = 'day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600';
+                } else {
+                    btn.className = 'day-btn py-2 text-xs font-bold rounded-xl border border-zinc-200 bg-white text-zinc-500';
+                }
+            });
+
+            updateAutoEndPreview();
+            document.getElementById('formError').classList.add('hidden');
+            document.getElementById('addPlanModal').classList.remove('hidden');
+        }
+
+        // --- 양방향 실시간 자동 계산 미리보기 (하루 분량 <-> 목표 종료일) ---
+        function updateAutoEndPreview() {
+            const mode = document.querySelector('input[name="endMode"]:checked').value;
+            const previewEl = document.getElementById('autoEndPreview');
+            const startDate = document.getElementById('startDate').value;
+            const startNum = parseInt(document.getElementById('startNumber').value, 10) || 1;
+            const totalEnd = parseInt(document.getElementById('totalEndNumber').value, 10) || 1;
+            const unit = document.getElementById('amountUnit').value;
+            const selectedDays = Array.from(document.querySelectorAll('.day-btn.border-theme-500'))
+                .map(btn => parseInt(btn.dataset.day, 10));
+
+            if (selectedDays.length === 0 || !startDate) {
+                previewEl.textContent = '공부할 요일을 최소 1개 이상 선택하세요.';
+                return;
+            }
+            if (totalEnd < startNum) {
+                previewEl.textContent = '끝 번호는 시작 번호보다 크거나 같아야 합니다.';
+                return;
+            }
+
+            const totalUnits = totalEnd - startNum + 1;
+
+            if (mode === 'total') {
+                const amount = Math.max(1, parseInt(document.getElementById('dailyAmount').value, 10) || 1);
+                const neededSessions = Math.ceil(totalUnits / amount);
+                const calcEnd = calculateAutoEndDate(startDate, selectedDays, startNum, totalEnd, amount);
+                previewEl.textContent = `총 ${totalUnits}${unit} · ${neededSessions}회 학습 후 예상 완료일: ${calcEnd}`;
+            } else {
+                const endDate = document.getElementById('endDate').value;
+                if (!endDate || startDate > endDate) {
+                    previewEl.textContent = '종료일은 시작일 이후로 선택하세요.';
+                    return;
+                }
+                const sessions = countStudySessionsBetween(startDate, endDate, selectedDays, []);
+                if (sessions <= 0) {
+                    previewEl.textContent = '선택한 기간 내 공부할 요일이 없습니다.';
+                    return;
+                }
+                const recDaily = Math.ceil(totalUnits / sessions);
+                previewEl.textContent = `총 ${totalUnits}${unit} · ${sessions}회 동안 하루 ${recDaily}${unit}씩 풀면 완료`;
+            }
+        }
+
+        // --- 설정 모달 이벤트 ---
+        let tempSelectedTheme = appSettings.theme || 'mint';
+        function openSettingsModal() {
+            tempSelectedTheme = appSettings.theme || 'mint';
+            document.getElementById('ddayTitleInput').value = appSettings.ddayTitle || '';
+            document.getElementById('ddayDateInput').value = appSettings.ddayDate || '';
+            updateThemeSelectionUI();
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function updateThemeSelectionUI() {
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                if (btn.dataset.theme === tempSelectedTheme) {
+                    btn.className = 'theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border-2 border-zinc-900 bg-zinc-50';
+                } else {
+                    btn.className = 'theme-option flex flex-col items-center gap-1.5 p-2 rounded-2xl border border-zinc-200 bg-white';
+                }
+            });
+        }
+
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+        document.getElementById('headerDdayBadge').addEventListener('click', openSettingsModal);
+        document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+            applyTheme(appSettings.theme);
+            document.getElementById('settingsModal').classList.add('hidden');
+        });
+
+        document.querySelectorAll('.theme-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                tempSelectedTheme = btn.dataset.theme;
+                applyTheme(tempSelectedTheme);
+                updateThemeSelectionUI();
+            });
+        });
+
+        document.getElementById('clearDdayBtn').addEventListener('click', () => {
+            document.getElementById('ddayTitleInput').value = '';
+            document.getElementById('ddayDateInput').value = '';
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+            appSettings.theme = tempSelectedTheme;
+            appSettings.ddayTitle = document.getElementById('ddayTitleInput').value.trim();
+            appSettings.ddayDate = document.getElementById('ddayDateInput').value;
+            saveState();
+            applyTheme(appSettings.theme);
+            renderAll();
+            document.getElementById('settingsModal').classList.add('hidden');
+        });
+
+        // --- 오늘의 한 줄 메모 자동 저장 ---
+        let memoTimer = null;
+        document.getElementById('dailyMemoInput').addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val.trim() === '') {
+                delete dailyMemos[selectedDateStr];
+            } else {
+                dailyMemos[selectedDateStr] = val;
+            }
+            saveState();
+            const indicator = document.getElementById('memoSavedIndicator');
+            indicator.classList.remove('opacity-0');
+            clearTimeout(memoTimer);
+            memoTimer = setTimeout(() => {
+                indicator.classList.add('opacity-0');
+            }, 1200);
+        });
+
+        // --- 월 이동 이벤트 ---
         document.getElementById('prevMonthBtn').addEventListener('click', () => {
             currentMonth--;
             if (currentMonth < 0) {
@@ -484,6 +2184,7 @@
                 currentYear--;
             }
             renderCalendar();
+            renderDdayAndRateHeader();
         });
 
         document.getElementById('nextMonthBtn').addEventListener('click', () => {
@@ -493,6 +2194,7 @@
                 currentYear++;
             }
             renderCalendar();
+            renderDdayAndRateHeader();
         });
 
         document.getElementById('todayBtn').addEventListener('click', () => {
@@ -501,37 +2203,50 @@
             selectedDateStr = formatDate(today);
             renderCalendar();
             renderDailyTasks();
+            renderDdayAndRateHeader();
         });
 
+        // --- 하단 탭 전환 ---
         const tabCalendar = document.getElementById('tabCalendar');
         const tabPlans = document.getElementById('tabPlans');
-        const calendarSections = document.querySelectorAll('section:not(#plansView), .h-2');
+        const calendarViewContainer = document.getElementById('calendarViewContainer');
         const plansView = document.getElementById('plansView');
 
         tabCalendar.addEventListener('click', () => {
-            tabCalendar.className = 'flex-1 py-3.5 text-center text-sm font-bold text-mint-600 border-t-2 border-mint-500';
-            tabPlans.className = 'flex-1 py-3.5 text-center text-sm font-medium text-slate-400 border-t-2 border-transparent';
-            calendarSections.forEach(el => el.classList.remove('hidden'));
+            tabCalendar.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold';
+            tabPlans.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium';
+            calendarViewContainer.classList.remove('hidden');
             plansView.classList.add('hidden');
             renderCalendar();
             renderDailyTasks();
+            renderDdayAndRateHeader();
         });
 
         tabPlans.addEventListener('click', () => {
-            tabPlans.className = 'flex-1 py-3.5 text-center text-sm font-bold text-mint-600 border-t-2 border-mint-500';
-            tabCalendar.className = 'flex-1 py-3.5 text-center text-sm font-medium text-slate-400 border-t-2 border-transparent';
-            calendarSections.forEach(el => el.classList.add('hidden'));
+            tabPlans.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold';
+            tabCalendar.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium';
+            calendarViewContainer.classList.add('hidden');
             plansView.classList.remove('hidden');
             renderAllPlans();
         });
 
+        // --- 계획 추가 모달 이벤트 ---
         const addPlanModal = document.getElementById('addPlanModal');
         document.getElementById('openAddModalBtn').addEventListener('click', () => {
+            document.getElementById('planModalTitle').textContent = '새 학습 계획 추가';
+            document.getElementById('submitPlanBtn').textContent = '달력에 반영하기';
+            document.getElementById('editPlanId').value = '';
+            document.getElementById('planTitle').value = '';
+            populateSubjectSelects(activeSubjectFilter !== '전체' ? activeSubjectFilter : '');
             document.getElementById('startDate').value = selectedDateStr;
             const defaultEnd = parseDate(selectedDateStr);
             defaultEnd.setDate(defaultEnd.getDate() + 30);
             document.getElementById('endDate').value = formatDate(defaultEnd);
+            document.querySelector('input[name="endMode"][value="total"]').checked = true;
+            document.getElementById('dailyAmountContainer').classList.remove('hidden');
+            document.getElementById('endDateContainer').classList.add('hidden');
             document.getElementById('formError').classList.add('hidden');
+            updateAutoEndPreview();
             addPlanModal.classList.remove('hidden');
         });
 
@@ -539,14 +2254,33 @@
             addPlanModal.classList.add('hidden');
         });
 
+        document.querySelectorAll('input[name="endMode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.value === 'total') {
+                    document.getElementById('dailyAmountContainer').classList.remove('hidden');
+                    document.getElementById('endDateContainer').classList.add('hidden');
+                } else {
+                    document.getElementById('dailyAmountContainer').classList.add('hidden');
+                    document.getElementById('endDateContainer').classList.remove('hidden');
+                }
+                updateAutoEndPreview();
+            });
+        });
+
+        ['startDate', 'endDate', 'startNumber', 'totalEndNumber', 'dailyAmount', 'amountUnit'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateAutoEndPreview);
+            document.getElementById(id).addEventListener('change', updateAutoEndPreview);
+        });
+
         document.querySelectorAll('.day-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const isSelected = btn.classList.contains('border-mint-500');
+                const isSelected = btn.classList.contains('border-theme-500');
                 if (isSelected) {
-                    btn.className = 'day-btn py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-500';
+                    btn.className = 'day-btn py-2 text-xs font-bold rounded-xl border border-zinc-200 bg-white text-zinc-500';
                 } else {
-                    btn.className = 'day-btn py-2 text-xs font-semibold rounded-lg border border-mint-500 bg-mint-50 text-mint-600';
+                    btn.className = 'day-btn py-2 text-xs font-bold rounded-xl border border-theme-500 bg-theme-50 text-theme-600';
                 }
+                updateAutoEndPreview();
             });
         });
 
@@ -561,6 +2295,7 @@
                     unitSelect.value = '장';
                     amountInput.value = 5;
                 }
+                updateAutoEndPreview();
             });
         });
 
@@ -568,22 +2303,18 @@
             e.preventDefault();
             const errorEl = document.getElementById('formError');
 
+            const editId = document.getElementById('editPlanId').value;
             const type = document.querySelector('input[name="planType"]:checked').value;
+            const subject = document.getElementById('planSubject').value;
             const title = document.getElementById('planTitle').value.trim();
             const startDate = document.getElementById('startDate').value;
-            const endDate = document.getElementById('endDate').value;
-            const amount = parseInt(document.getElementById('dailyAmount').value, 10);
+            const endMode = document.querySelector('input[name="endMode"]:checked').value;
             const unit = document.getElementById('amountUnit').value;
             const startNumber = parseInt(document.getElementById('startNumber').value, 10);
+            const totalEndNumber = parseInt(document.getElementById('totalEndNumber').value, 10);
 
-            const selectedDays = Array.from(document.querySelectorAll('.day-btn.border-mint-500'))
+            const selectedDays = Array.from(document.querySelectorAll('.day-btn.border-theme-500'))
                 .map(btn => parseInt(btn.dataset.day, 10));
-
-            if (startDate > endDate) {
-                errorEl.textContent = '종료일은 시작일 이후여야 합니다.';
-                errorEl.classList.remove('hidden');
-                return;
-            }
 
             if (selectedDays.length === 0) {
                 errorEl.textContent = '최소 한 개 이상의 요일을 선택하세요.';
@@ -591,29 +2322,151 @@
                 return;
             }
 
-            const newPlan = {
-                id: Date.now().toString(),
-                type,
-                title,
-                startDate,
-                endDate,
-                days: selectedDays,
-                amount,
-                unit,
-                startNumber
-            };
+            if (totalEndNumber < startNumber) {
+                errorEl.textContent = '끝 번호는 시작 번호보다 크거나 같아야 합니다.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
 
-            plans.push(newPlan);
+            const totalUnits = totalEndNumber - startNumber + 1;
+            let amount = parseInt(document.getElementById('dailyAmount').value, 10) || 1;
+            let endDate = document.getElementById('endDate').value;
+
+            if (endMode === 'total') {
+                endDate = calculateAutoEndDate(startDate, selectedDays, startNumber, totalEndNumber, amount);
+            } else {
+                if (!endDate || startDate > endDate) {
+                    errorEl.textContent = '종료일은 시작일 이후여야 합니다.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                const sessions = countStudySessionsBetween(startDate, endDate, selectedDays, []);
+                if (sessions <= 0) {
+                    errorEl.textContent = '선택한 기간 내 공부할 요일이 없습니다.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                amount = Math.ceil(totalUnits / sessions);
+            }
+
+            if (editId) {
+                const idx = plans.findIndex(p => p.id === editId);
+                if (idx !== -1) {
+                    plans[idx] = {
+                        ...plans[idx],
+                        type,
+                        subject,
+                        title,
+                        startDate,
+                        endDate,
+                        days: selectedDays,
+                        amount,
+                        unit,
+                        startNumber,
+                        totalEndNumber
+                    };
+                }
+            } else {
+                const newPlan = {
+                    id: Date.now().toString(),
+                    type,
+                    subject,
+                    title,
+                    startDate,
+                    endDate,
+                    days: selectedDays,
+                    amount,
+                    unit,
+                    startNumber,
+                    totalEndNumber,
+                    skippedDates: []
+                };
+                plans.push(newPlan);
+            }
+
             saveState();
-
             document.getElementById('planTitle').value = '';
             addPlanModal.classList.add('hidden');
-
-            renderCalendar();
-            renderDailyTasks();
-            renderAllPlans();
+            renderAll();
         });
 
+        // --- 단기 할 일 모달 ---
+        const singleTodoModal = document.getElementById('singleTodoModal');
+        document.getElementById('openSingleTodoBtn').addEventListener('click', () => {
+            document.getElementById('singleTodoInput').value = '';
+            populateSubjectSelects(null, activeSubjectFilter !== '전체' ? activeSubjectFilter : '');
+            singleTodoModal.classList.remove('hidden');
+            document.getElementById('singleTodoInput').focus();
+        });
+        document.getElementById('closeTodoModalBtn').addEventListener('click', () => {
+            singleTodoModal.classList.add('hidden');
+        });
+        document.getElementById('singleTodoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = document.getElementById('singleTodoInput').value.trim();
+            const subject = document.getElementById('singleTodoSubject').value;
+            if (!text) return;
+            if (!singleTodos[selectedDateStr]) singleTodos[selectedDateStr] = [];
+            singleTodos[selectedDateStr].push({
+                id: Date.now().toString(),
+                subject,
+                text,
+                done: false
+            });
+            saveState();
+            singleTodoModal.classList.add('hidden');
+            renderAll();
+        });
+
+        // --- 백업/복구 모달 ---
+        const backupModal = document.getElementById('backupModal');
+        const backupCodeArea = document.getElementById('backupCodeArea');
+        const backupStatusMsg = document.getElementById('backupStatusMsg');
+
+        document.getElementById('openBackupModalBtn').addEventListener('click', () => {
+            const payload = { plans, completedTasks, actualLogs, singleTodos, dailyMemos, studyMinutesMap, customSubjects, studyGoals, appSettings };
+            backupCodeArea.value = JSON.stringify(payload);
+            backupStatusMsg.classList.add('hidden');
+            backupModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeBackupModalBtn').addEventListener('click', () => {
+            backupModal.classList.add('hidden');
+        });
+
+        document.getElementById('copyBackupBtn').addEventListener('click', () => {
+            backupCodeArea.select();
+            document.execCommand('copy');
+            backupStatusMsg.textContent = '백업 코드가 복사되었습니다.';
+            backupStatusMsg.className = 'text-xs text-theme-600 font-medium mb-3';
+        });
+
+        document.getElementById('restoreBackupBtn').addEventListener('click', () => {
+            try {
+                const parsed = JSON.parse(backupCodeArea.value.trim());
+                if (!parsed || !Array.isArray(parsed.plans)) throw new Error();
+                plans = parsed.plans || [];
+                completedTasks = parsed.completedTasks || {};
+                actualLogs = parsed.actualLogs || {};
+                singleTodos = parsed.singleTodos || {};
+                dailyMemos = parsed.dailyMemos || {};
+                studyMinutesMap = parsed.studyMinutesMap || {};
+                customSubjects = parsed.customSubjects || [];
+                if (parsed.studyGoals) studyGoals = parsed.studyGoals;
+                if (parsed.appSettings) appSettings = parsed.appSettings;
+                saveState();
+                applyTheme(appSettings.theme);
+                populateSubjectSelects();
+                renderAll();
+                backupStatusMsg.textContent = '데이터 복구가 완료되었습니다.';
+                backupStatusMsg.className = 'text-xs text-theme-600 font-medium mb-3';
+            } catch (err) {
+                backupStatusMsg.textContent = '올바르지 않은 백업 코드입니다.';
+                backupStatusMsg.className = 'text-xs text-rose-500 font-medium mb-3';
+            }
+        });
+
+        // --- 삭제 확인 모달 ---
         document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
             planToDeleteId = null;
             document.getElementById('deleteConfirmModal').classList.add('hidden');
@@ -627,17 +2480,22 @@
                         delete completedTasks[key];
                     }
                 });
+                Object.keys(actualLogs).forEach(key => {
+                    if (key.endsWith(`_${planToDeleteId}`)) {
+                        delete actualLogs[key];
+                    }
+                });
                 saveState();
                 planToDeleteId = null;
                 document.getElementById('deleteConfirmModal').classList.add('hidden');
-                renderCalendar();
-                renderDailyTasks();
-                renderAllPlans();
+                renderAll();
             }
         });
 
-        renderCalendar();
-        renderDailyTasks();
+        // --- 초기화 ---
+        applyTheme(appSettings.theme);
+        populateSubjectSelects();
+        renderAll();
     </script>
 </body>
 </html>
