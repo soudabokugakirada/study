@@ -88,10 +88,10 @@
 
     <div class="max-w-md mx-auto min-h-screen bg-white sm:border-x sm:border-zinc-200 flex flex-col relative pb-24">
 
-        <!-- 상단 미니멀 헤더 (D-Day 배지 + 목표 달성률 배지 + 통계 아이콘 + 설정 아이콘 + 계획 추가) -->
-        <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm px-4 pt-4 pb-3 flex items-center justify-between gap-1.5 border-b border-zinc-100">
+        <!-- 상단 미니멀 헤더 (D-Day 배지 + 목표 달성률 배지 + 통계 아이콘 + 설정 아이콘) -->
+        <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm px-4 pt-4 pb-3 flex items-center justify-between gap-2 border-b border-zinc-100">
             <div class="flex items-center gap-1.5 min-w-0">
-                <button id="headerDdayBadge" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-100 active:bg-zinc-200 text-xs font-bold text-zinc-800 truncate">
+                <button id="headerDdayBadge" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-100 active:bg-zinc-200 text-xs font-bold text-zinc-800 truncate">
                     <span class="w-1.5 h-1.5 rounded-full bg-theme-500 shrink-0"></span>
                     <span id="ddayDisplayText" class="truncate">D-Day</span>
                 </button>
@@ -101,23 +101,17 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
                 <!-- 통계 아이콘 버튼 -->
-                <button id="openStatsBtn" type="button" aria-label="통계" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                <button id="openStatsBtn" type="button" aria-label="통계" class="w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
                     </svg>
                 </button>
                 <!-- 설정 아이콘 버튼 -->
-                <button id="openSettingsBtn" type="button" aria-label="설정" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                <button id="openSettingsBtn" type="button" aria-label="설정" class="w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-700 active:bg-zinc-100">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                </button>
-                <button id="openAddModalBtn" type="button" class="bg-theme-500 active:bg-theme-600 text-white text-xs font-bold px-3 py-2 rounded-full transition-colors flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
-                    </svg>
-                    <span>계획 추가</span>
                 </button>
             </div>
         </header>
@@ -125,20 +119,30 @@
         <!-- 달력 뷰 섹션 -->
         <div id="calendarViewContainer">
             <section class="px-5 pt-4 pb-2">
+                <!-- 상단 D / W / M 캡슐형 전환 컨트롤 (레퍼런스 스타일) -->
+                <div class="flex justify-center mb-4">
+                    <div id="calendarModeToggle" class="inline-flex items-center gap-1 p-1.5 rounded-full bg-zinc-100/90 border border-zinc-200/70">
+                        <button type="button" data-cal-mode="day" class="cal-mode-btn w-9 h-8 rounded-full text-xs font-extrabold transition-all text-zinc-400">D</button>
+                        <button type="button" data-cal-mode="week" class="cal-mode-btn w-9 h-8 rounded-full text-xs font-extrabold transition-all text-zinc-400">W</button>
+                        <button type="button" data-cal-mode="month" class="cal-mode-btn w-9 h-8 rounded-full text-xs font-extrabold transition-all bg-white text-zinc-900 shadow-xs">M</button>
+                    </div>
+                </div>
+
+                <!-- 월/연도 타이틀 + 이전/다음 이동 화살표 -->
                 <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <p id="currentYearLabel" class="text-[11px] font-semibold text-zinc-400 tracking-wider">2026</p>
+                    <div class="flex items-baseline gap-2">
                         <h2 id="currentMonthTitle" class="text-2xl font-extrabold tracking-tight text-zinc-900">12월</h2>
+                        <span id="currentYearLabel" class="text-sm font-semibold text-zinc-400">2026</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button id="todayBtn" type="button" class="text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 px-3 py-1.5 rounded-full">오늘</button>
-                        <button id="prevMonthBtn" type="button" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <button id="prevMonthBtn" type="button" aria-label="이전" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
                             </svg>
                         </button>
-                        <button id="nextMonthBtn" type="button" class="w-8 h-8 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <button id="nextMonthBtn" type="button" aria-label="다음" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 active:bg-zinc-100">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
                             </svg>
                         </button>
@@ -146,7 +150,7 @@
                 </div>
 
                 <!-- 요일 헤더 -->
-                <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-zinc-400 mb-2">
+                <div id="calendarWeekdayHeader" class="grid grid-cols-7 text-center text-[11px] font-semibold text-zinc-400 mb-2">
                     <div class="text-rose-400">SUN</div>
                     <div>MON</div>
                     <div>TUE</div>
@@ -156,7 +160,7 @@
                     <div class="text-blue-400">SAT</div>
                 </div>
 
-                <!-- 타일형 달력 그리드 -->
+                <!-- 타일형 달력 그리드 (M / W / D 공통 컨테이너) -->
                 <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
 
                 <!-- 공부시간 농도 범례 -->
@@ -176,12 +180,16 @@
             <!-- 선택된 날짜 상세 영역 -->
             <section class="mt-2 bg-zinc-50/70 border-t border-zinc-100 px-5 pt-4 pb-6 flex-1 rounded-t-3xl">
                 <div class="flex items-center justify-between mb-3.5">
-                    <div class="flex items-baseline gap-2">
-                        <h3 id="selectedDateNum" class="text-2xl font-extrabold text-zinc-900">11</h3>
-                        <span id="selectedDateSub" class="text-xs font-semibold text-zinc-500">12월 금요일</span>
+                    <div>
+                        <h3 id="selectedDateTitle" class="text-base font-extrabold text-zinc-900">12월 11일 (금)</h3>
+                        <p id="dailyProgressText" class="text-xs font-medium text-zinc-400 mt-0.5">0 / 0 완료</p>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button id="openStudyTimeBtn" type="button" class="text-xs font-bold text-theme-600 bg-theme-50 border border-theme-200 active:bg-theme-100 px-3 py-1.5 rounded-full">
+                        <!-- 오늘의 총 공부시간 입력 버튼 -->
+                        <button id="openStudyTimeBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-theme-600 bg-theme-50 border border-theme-200 px-2.5 py-1.5 rounded-full active:opacity-80">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
                             <span id="dailyStudyTimeBadge">0시간 0분</span>
                         </button>
                         <button id="openSingleTodoBtn" type="button" class="text-xs font-bold text-zinc-700 bg-white border border-zinc-200 active:bg-zinc-100 px-3 py-1.5 rounded-full">
@@ -190,50 +198,185 @@
                     </div>
                 </div>
 
-                <!-- 할 일 카드 목록 -->
-                <div id="dailyTaskList" class="space-y-2.5"></div>
+                <!-- 할 일 목록 -->
+                <div id="dailyTaskList" class="space-y-2"></div>
 
-                <!-- 오늘의 한 줄 메모 / 회고 -->
-                <div class="mt-5 bg-white border border-zinc-200/80 rounded-2xl p-3.5">
+                <!-- 오늘의 한 줄 메모 -->
+                <div class="mt-4 bg-white border border-zinc-200/80 rounded-2xl p-3.5">
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold text-zinc-700">오늘의 한 줄 메모</span>
-                        <span id="memoSavedIndicator" class="text-[11px] font-medium text-theme-600 opacity-0 transition-opacity">저장됨</span>
+                        <label for="dailyMemoInput" class="text-[11px] font-bold text-zinc-400">오늘의 한 줄 메모</label>
+                        <span id="memoSavedIndicator" class="text-[10px] font-semibold text-theme-600 opacity-0 transition-opacity">저장됨</span>
                     </div>
-                    <textarea id="dailyMemoInput" rows="2" placeholder="오늘 공부한 내용이나 내일 주의할 점을 간단히 남겨보세요" class="w-full text-xs text-zinc-700 placeholder-zinc-400 bg-transparent resize-none focus:outline-none leading-relaxed"></textarea>
+                    <textarea id="dailyMemoInput" rows="2" placeholder="오늘 공부 소감이나 내일 주의할 점을 간단히 남겨보세요" class="w-full text-xs text-zinc-800 placeholder-zinc-300 bg-transparent focus:outline-none resize-none leading-relaxed"></textarea>
                 </div>
             </section>
         </div>
 
-        <!-- 전체 교재·인강 관리 뷰 -->
+        <!-- 전체 교재/인강 관리 뷰 -->
         <section id="plansView" class="hidden flex-1 px-5 py-5 bg-white">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center justify-between mb-3">
                 <div>
                     <h2 class="text-lg font-extrabold text-zinc-900">전체 교재 · 인강</h2>
                     <p id="totalPlansCount" class="text-xs text-zinc-400 mt-0.5">등록된 계획 0개</p>
                 </div>
-                <button id="openBackupModalBtn" type="button" class="text-xs font-semibold text-zinc-700 bg-zinc-100 active:bg-zinc-200 px-3 py-1.5 rounded-full">
+                <button id="openBackupModalBtn" type="button" class="text-xs font-semibold text-zinc-600 bg-zinc-100 active:bg-zinc-200 px-3 py-1.5 rounded-full">
                     백업 · 복구
                 </button>
             </div>
-
+            <!-- 교재 탭 과목 필터 -->
             <div id="plansSubjectFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-3 mb-2"></div>
-
-            <div id="allPlansList" class="space-y-3"></div>
+            <div id="allPlansList" class="space-y-2.5"></div>
         </section>
 
-        <!-- 하단 네비게이션 바 -->
+        <!-- 오늘 하루 요약 카드 뷰 (화이트 미니멀 히트맵 & 2x2 통계 카드 스타일) -->
+        <section id="summaryView" class="hidden flex-1 px-5 py-5 bg-white text-zinc-900">
+            <!-- 상단 헤더: 날짜 이동 + 타이틀 + D-Day -->
+            <div class="flex items-center justify-between mb-4">
+                <button id="summaryPrevDayBtn" type="button" aria-label="이전 날짜" class="w-9 h-9 rounded-full bg-zinc-50 border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-theme-500 shrink-0"></span>
+                    <h2 id="summaryCardTitle" class="text-base font-extrabold tracking-tight text-zinc-900 truncate">오늘의 공부 기록</h2>
+                    <span id="summaryCardDday" class="text-[11px] font-extrabold text-theme-600 bg-theme-50 border border-theme-200 px-2.5 py-0.5 rounded-full shrink-0">D-Day</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button id="summaryTodayBtn" type="button" class="text-[11px] font-bold text-zinc-700 bg-zinc-100 active:bg-zinc-200 px-2.5 py-1.5 rounded-full">오늘</button>
+                    <button id="summaryNextDayBtn" type="button" aria-label="다음 날짜" class="w-9 h-9 rounded-full bg-zinc-50 border border-zinc-200 flex items-center justify-center text-zinc-600 active:bg-zinc-100">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 상단 잔디 히트맵 카드 (최근 16주 학습 농도 그리드) -->
+            <div class="rounded-3xl p-4 mb-3 bg-zinc-50/90 border border-zinc-200/80">
+                <div class="flex gap-2 items-center">
+                    <div class="flex flex-col justify-between text-[9px] font-bold text-zinc-400 h-[92px] py-0.5 shrink-0">
+                        <span>M</span>
+                        <span>T</span>
+                        <span>W</span>
+                        <span>T</span>
+                        <span>F</span>
+                        <span>S</span>
+                        <span>S</span>
+                    </div>
+                    <div id="summaryHeatmapGrid" class="grid grid-flow-col grid-rows-7 gap-1 flex-1 overflow-hidden"></div>
+                </div>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-zinc-200/70">
+                    <span id="summaryHeatmapRange" class="text-[11px] font-semibold text-zinc-400">최근 16주 기록</span>
+                    <span id="summaryCardDateSub" class="text-[11px] font-bold text-zinc-700">2026년 12월 11일 금요일</span>
+                </div>
+            </div>
+
+            <!-- 2x2 핵심 지표 타일 그리드 -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+                <!-- 1. 연속 학습일 (Streak) -->
+                <div class="bg-zinc-50/80 border border-zinc-200/80 rounded-3xl p-4 flex flex-col justify-between min-h-[126px]">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-600">
+                        <svg class="w-3.5 h-3.5 text-theme-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248z"></path>
+                        </svg>
+                        <span>연속 학습</span>
+                    </div>
+                    <p id="summaryStreakNum" class="text-4xl font-extrabold tracking-tight text-theme-600 my-1">0</p>
+                    <p id="summaryLongestStreak" class="text-[11px] font-medium text-zinc-400">최장 기록: 0일</p>
+                </div>
+
+                <!-- 2. 누적 완료 횟수 (Total Check-Ins) -->
+                <div class="bg-zinc-50/80 border border-zinc-200/80 rounded-3xl p-4 flex flex-col justify-between min-h-[126px]">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-600">
+                        <svg class="w-3.5 h-3.5 text-theme-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>누적 완료</span>
+                    </div>
+                    <p id="summaryTotalCheckins" class="text-4xl font-extrabold tracking-tight text-theme-600 my-1">0</p>
+                    <p id="summaryStartedDate" class="text-[11px] font-medium text-zinc-400">시작일: -</p>
+                </div>
+
+                <!-- 3. 오늘 공부시간 (Study Time) -->
+                <div class="bg-zinc-50/80 border border-zinc-200/80 rounded-3xl p-4 flex flex-col justify-between min-h-[126px]">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-600">
+                        <svg class="w-3.5 h-3.5 text-theme-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>공부시간</span>
+                    </div>
+                    <p id="summaryCardStudyTime" class="text-3xl font-extrabold tracking-tight text-theme-600 my-1">0:00</p>
+                    <p id="summaryStudyTimeSub" class="text-[11px] font-medium text-zinc-400">0시간 0분</p>
+                </div>
+
+                <!-- 4. 오늘 목표 달성률 (Goal Progress) -->
+                <div class="bg-zinc-50/80 border border-zinc-200/80 rounded-3xl p-4 flex flex-col justify-between min-h-[126px]">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-600">
+                        <svg class="w-3.5 h-3.5 text-theme-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 00-.584.859 6.753 6.753 0 006.138 5.6 6.73 6.73 0 002.743 1.346A6.707 6.707 0 019.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 00-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 00.75-.75 2.25 2.25 0 00-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 01-1.112-3.173 6.73 6.73 0 002.743-1.347 6.753 6.753 0 006.139-5.6.75.75 0 00-.585-.858 47.077 47.077 0 00-3.07-.543V2.62a.75.75 0 00-.658-.744 49.22 49.22 0 00-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 00-.657.744zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 013.16 5.337a45.6 45.6 0 012.006-.343v.256zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 01-2.863 3.207 6.72 6.72 0 00.857-3.294z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>달성률</span>
+                    </div>
+                    <p id="summaryCardRate" class="text-4xl font-extrabold tracking-tight text-theme-600 my-1">0%</p>
+                    <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden">
+                        <div id="summaryGoalProgressBar" class="h-full bg-theme-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 Records (완료 내역 및 한 줄 회고) -->
+            <div class="mb-4">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-base font-extrabold text-zinc-900">Records</h3>
+                    <span id="summaryDoneBadge" class="text-xs font-extrabold bg-zinc-900 text-white px-2.5 py-0.5 rounded-full">0 / 0</span>
+                </div>
+                <div id="summaryCardItemsList" class="space-y-2"></div>
+            </div>
+
+            <!-- 오늘의 한 줄 메모 카드 -->
+            <div class="p-4 rounded-2xl bg-zinc-50/80 border border-zinc-200/80 mb-4">
+                <p class="text-[11px] font-bold text-zinc-400 mb-1">오늘의 한 줄 회고</p>
+                <p id="summaryCardMemo" class="text-xs text-zinc-700 leading-relaxed whitespace-pre-line">작성된 메모가 없습니다.</p>
+            </div>
+
+            <!-- 카드 사진 저장 버튼 -->
+            <button id="saveSummaryImageBtn" type="button" class="w-full py-3.5 bg-theme-500 active:bg-theme-600 text-white text-xs font-extrabold rounded-2xl flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+                </svg>
+                <span id="saveSummaryBtnLabel">오늘 요약 카드 사진 저장하기</span>
+            </button>
+        </section>
+
+        <!-- 우측 하단 대형 플로팅 계획 추가(+) 버튼 -->
+        <div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md pointer-events-none z-30 px-5 flex justify-end">
+            <button id="openAddModalBtn" type="button" aria-label="새 학습 계획 추가" class="pointer-events-auto w-16 h-16 rounded-full bg-theme-500 active:bg-theme-600 text-white shadow-lg shadow-zinc-900/15 flex items-center justify-center transition-transform active:scale-95">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 하단 네비게이션 바 (3탭: 달력 / 교재·인강 / 오늘 요약) -->
         <nav class="fixed bottom-0 max-w-md w-full bg-white/95 backdrop-blur-sm border-t border-zinc-100 flex z-20">
-            <button id="tabCalendar" type="button" class="flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold">
+            <button id="tabCalendar" type="button" class="flex-1 py-3 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
                 </svg>
                 <span class="text-[11px]">달력</span>
             </button>
-            <button id="tabPlans" type="button" class="flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium">
+            <button id="tabPlans" type="button" class="flex-1 py-3 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
                 </svg>
                 <span class="text-[11px]">교재 · 인강</span>
+            </button>
+            <button id="tabSummary" type="button" class="flex-1 py-3 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"></path>
+                </svg>
+                <span class="text-[11px]">오늘 요약</span>
             </button>
         </nav>
 
@@ -775,6 +918,7 @@
         let currentYear = today.getFullYear();
         let currentMonth = today.getMonth();
         let selectedDateStr = formatDate(today);
+        let calendarViewMode = 'month'; // 'day' | 'week' | 'month'
         let activeSubjectFilter = '전체';
         let plansSubjectFilter = '전체';
         let planToDeleteId = null;
@@ -783,6 +927,7 @@
         const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
         const fullDayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 
+        // --- 유틸리티 및 상태 저장 함수 ---
         function formatDate(date) {
             const y = date.getFullYear();
             const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -793,13 +938,6 @@
         function parseDate(dateStr) {
             const [y, m, d] = dateStr.split('-').map(Number);
             return new Date(y, m - 1, d);
-        }
-
-        function formatMinutesToText(totalMins) {
-            const mins = Math.max(0, Math.round(totalMins || 0));
-            const h = Math.floor(mins / 60);
-            const m = mins % 60;
-            return `${h}시간 ${m}분`;
         }
 
         function saveState() {
@@ -814,7 +952,23 @@
             localStorage.setItem('studySettings_v1', JSON.stringify(appSettings));
         }
 
-        // --- 테마 & 디데이 + 달성률 배지 적용 ---
+        function formatMinutesToText(totalMins) {
+            const mins = Math.max(0, Math.round(totalMins || 0));
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return `${h}시간 ${m}분`;
+        }
+
+        function getDdayLabelText() {
+            if (!appSettings.ddayDate) return 'D-Day';
+            const target = parseDate(appSettings.ddayDate);
+            const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+            const prefix = appSettings.ddayTitle ? `${appSettings.ddayTitle} ` : '';
+            if (diffDays === 0) return `${prefix}D-Day`;
+            if (diffDays > 0) return `${prefix}D-${diffDays}`;
+            return `${prefix}D+${Math.abs(diffDays)}`;
+        }
+
         function applyTheme(themeKey) {
             const t = THEMES[themeKey] || THEMES.mint;
             const root = document.documentElement;
@@ -826,28 +980,31 @@
             root.style.setProperty('--theme-rgb', t.rgb);
         }
 
+        // --- 주간 및 월간 통계 계산 ---
         function computeStatsData() {
-            const baseDate = parseDate(selectedDateStr);
-            const sunday = new Date(baseDate);
-            sunday.setDate(baseDate.getDate() - baseDate.getDay());
+            const refDate = parseDate(selectedDateStr);
+            const sunday = new Date(refDate);
+            sunday.setDate(refDate.getDate() - refDate.getDay());
 
             let weekMins = 0;
             let weekTasksTotal = 0;
             let weekTasksDone = 0;
 
             for (let i = 0; i < 7; i++) {
-                const iter = new Date(sunday);
-                iter.setDate(sunday.getDate() + i);
-                const dStr = formatDate(iter);
+                const dObj = new Date(sunday);
+                dObj.setDate(sunday.getDate() + i);
+                const dStr = formatDate(dObj);
                 weekMins += (studyMinutesMap[dStr] || 0);
 
-                const tasks = getTasksForDate(dStr, '전체');
-                weekTasksTotal += tasks.length;
-                weekTasksDone += tasks.filter(t => t.kind === 'todo' ? t.done : completedTasks[t.taskKey]).length;
+                const dayTasks = getTasksForDate(dStr, '전체');
+                weekTasksTotal += dayTasks.length;
+                weekTasksDone += dayTasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
             }
 
             const weekAvgMins = Math.round(weekMins / 7);
             const weekTaskPercent = weekTasksTotal === 0 ? 0 : Math.round((weekTasksDone / weekTasksTotal) * 100);
+            const weekGoalMins = (studyGoals.weekHours || 0) * 60;
+            const weekGoalPercent = weekGoalMins > 0 ? Math.min(100, Math.round((weekMins / weekGoalMins) * 100)) : 0;
 
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             let monthMins = 0;
@@ -856,33 +1013,21 @@
             let monthTasksDone = 0;
 
             for (let day = 1; day <= daysInMonth; day++) {
-                const dStr = formatDate(new Date(currentYear, currentMonth, day));
+                const dObj = new Date(currentYear, currentMonth, day);
+                const dStr = formatDate(dObj);
                 const mVal = studyMinutesMap[dStr] || 0;
                 if (mVal > 0) {
                     monthMins += mVal;
                     recordedDays++;
                 }
-                const tasks = getTasksForDate(dStr, '전체');
-                monthTasksTotal += tasks.length;
-                monthTasksDone += tasks.filter(t => t.kind === 'todo' ? t.done : completedTasks[t.taskKey]).length;
+                const dayTasks = getTasksForDate(dStr, '전체');
+                monthTasksTotal += dayTasks.length;
+                monthTasksDone += dayTasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
             }
 
             const monthTaskPercent = monthTasksTotal === 0 ? 0 : Math.round((monthTasksDone / monthTasksTotal) * 100);
-
-            const weekGoalMins = (studyGoals.weekHours || 0) * 60;
             const monthGoalMins = (studyGoals.monthHours || 0) * 60;
-
-            const weekGoalPercent = weekGoalMins > 0 ? Math.min(100, Math.round((weekMins / weekGoalMins) * 100)) : null;
-            const monthGoalPercent = monthGoalMins > 0 ? Math.min(100, Math.round((monthMins / monthGoalMins) * 100)) : null;
-
-            let overallPercent = weekTaskPercent;
-            if (weekGoalPercent !== null && monthGoalPercent !== null) {
-                overallPercent = Math.round((weekGoalPercent + monthGoalPercent) / 2);
-            } else if (weekGoalPercent !== null) {
-                overallPercent = weekGoalPercent;
-            } else if (monthGoalPercent !== null) {
-                overallPercent = monthGoalPercent;
-            }
+            const monthGoalPercent = monthGoalMins > 0 ? Math.min(100, Math.round((monthMins / monthGoalMins) * 100)) : 0;
 
             return {
                 weekMins,
@@ -890,55 +1035,243 @@
                 weekTasksTotal,
                 weekTasksDone,
                 weekTaskPercent,
+                weekGoalPercent,
                 monthMins,
                 recordedDays,
                 monthTasksTotal,
                 monthTasksDone,
                 monthTaskPercent,
-                weekGoalMins,
-                monthGoalMins,
-                weekGoalPercent: weekGoalPercent ?? 0,
-                monthGoalPercent: monthGoalPercent ?? 0,
-                overallPercent
+                monthGoalPercent
             };
         }
 
+        // --- 상단 D-Day 배지 및 목표 달성률 배지 업데이트 ---
         function renderDdayAndRateHeader() {
-            const textEl = document.getElementById('ddayDisplayText');
-            if (!appSettings.ddayDate) {
-                textEl.textContent = 'D-Day';
-            } else {
-                const target = parseDate(appSettings.ddayDate);
-                const diffTime = target.getTime() - today.getTime();
-                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-                const title = appSettings.ddayTitle ? `${appSettings.ddayTitle} ` : '';
+            document.getElementById('ddayDisplayText').textContent = getDdayLabelText();
 
-                if (diffDays === 0) {
-                    textEl.textContent = `${title}D-Day`;
-                } else if (diffDays > 0) {
-                    textEl.textContent = `${title}D-${diffDays}`;
-                } else {
-                    textEl.textContent = `${title}D+${Math.abs(diffDays)}`;
+            const s = computeStatsData();
+            let displayRate = s.weekTaskPercent;
+            if (studyGoals.weekHours > 0) {
+                displayRate = s.weekGoalPercent;
+            } else if (studyGoals.monthHours > 0) {
+                displayRate = s.monthGoalPercent;
+            } else if (s.weekTasksTotal === 0 && s.monthTasksTotal > 0) {
+                displayRate = s.monthTaskPercent;
+            }
+
+            const badge = document.getElementById('headerRateBadge');
+            const textEl = document.getElementById('headerRateText');
+            textEl.textContent = `${displayRate}%`;
+
+            if (displayRate <= 0) {
+                badge.style.backgroundColor = '#F4F4F5';
+                badge.style.color = '#71717A';
+            } else if (displayRate < 40) {
+                badge.style.backgroundColor = 'rgba(var(--theme-rgb), 0.16)';
+                badge.style.color = 'var(--theme-600)';
+            } else if (displayRate < 75) {
+                badge.style.backgroundColor = 'rgba(var(--theme-rgb), 0.36)';
+                badge.style.color = '#18181B';
+            } else {
+                badge.style.backgroundColor = 'rgba(var(--theme-rgb), 0.85)';
+                badge.style.color = '#FFFFFF';
+            }
+        }
+
+        // --- 타일형 캘린더 렌더링 (M: 한달 / W: 일주일 / D: 하루 단위) ---
+        function updateCalendarModeButtonsUI() {
+            document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+                const isActive = btn.dataset.calMode === calendarViewMode;
+                btn.className = isActive
+                    ? 'cal-mode-btn w-9 h-8 rounded-full text-xs font-extrabold transition-all bg-white text-zinc-900 shadow-xs'
+                    : 'cal-mode-btn w-9 h-8 rounded-full text-xs font-extrabold transition-all text-zinc-400 active:text-zinc-700';
+            });
+        }
+
+        function createCalendarDayCell(dateObj, todayStr, extraHeightClass = 'h-16') {
+            const dateStr = formatDate(dateObj);
+            const day = dateObj.getDate();
+            const dayTasks = getTasksForDate(dateStr, activeSubjectFilter);
+            const isSelected = dateStr === selectedDateStr;
+            const isToday = dateStr === todayStr;
+            const hasTasks = dayTasks.length > 0;
+            const mins = studyMinutesMap[dateStr] || 0;
+            const heat = getStudyHeatmapStyle(mins);
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+
+            let borderClass = 'border border-zinc-100';
+            if (isSelected) {
+                borderClass = 'border-2 border-zinc-900';
+            } else if (isToday && !heat) {
+                borderClass = 'border border-dashed border-theme-500';
+            } else if (hasTasks || heat) {
+                borderClass = 'border border-zinc-300/80';
+            }
+
+            const textColorClass = heat && heat.isDarkBg ? 'text-white' : 'text-zinc-800';
+            cell.className = `${extraHeightClass} rounded-2xl p-1.5 flex flex-col items-start justify-between text-left transition-all overflow-hidden bg-white ${borderClass} ${textColorClass}`;
+
+            if (heat) {
+                cell.style.backgroundColor = heat.bg;
+            }
+
+            const topRow = document.createElement('div');
+            topRow.className = 'w-full flex items-center justify-between';
+
+            const numSpan = document.createElement('span');
+            numSpan.className = `text-xs font-extrabold leading-none ${
+                heat && heat.isDarkBg
+                    ? 'text-white'
+                    : isToday
+                        ? 'text-theme-600'
+                        : 'text-zinc-800'
+            }`;
+            numSpan.textContent = day;
+            topRow.appendChild(numSpan);
+
+            if (isToday) {
+                const todayDot = document.createElement('span');
+                todayDot.className = `w-1.5 h-1.5 rounded-full ${heat && heat.isDarkBg ? 'bg-white' : 'bg-theme-500'}`;
+                topRow.appendChild(todayDot);
+            }
+
+            cell.appendChild(topRow);
+
+            const previewBox = document.createElement('div');
+            previewBox.className = 'w-full space-y-0.5 overflow-hidden';
+
+            if (hasTasks) {
+                dayTasks.slice(0, 2).forEach(t => {
+                    const isDone = t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey];
+                    const line = document.createElement('div');
+                    const subTextClass = heat && heat.isDarkBg
+                        ? (isDone ? 'line-through text-white/60' : 'text-white font-semibold')
+                        : (isDone ? 'line-through text-zinc-400' : 'text-zinc-700 font-medium');
+                    const dotColorClass = heat && heat.isDarkBg
+                        ? 'bg-white'
+                        : (isDone ? 'bg-zinc-300' : 'bg-theme-500');
+
+                    line.className = `text-[9px] leading-tight truncate flex items-center gap-0.5 ${subTextClass}`;
+                    line.innerHTML = `<span class="w-1 h-1 rounded-xs shrink-0 ${dotColorClass}"></span><span class="truncate">${t.title}</span>`;
+                    previewBox.appendChild(line);
+                });
+                if (dayTasks.length > 2) {
+                    const more = document.createElement('div');
+                    more.className = `text-[8px] font-bold leading-none ${heat && heat.isDarkBg ? 'text-white/90' : 'text-theme-600'}`;
+                    more.textContent = `+${dayTasks.length - 2}`;
+                    previewBox.appendChild(more);
                 }
             }
 
-            const stats = computeStatsData();
-            const pct = stats.overallPercent;
-            const rateBadge = document.getElementById('headerRateBadge');
-            const rateText = document.getElementById('headerRateText');
+            cell.appendChild(previewBox);
 
-            rateText.textContent = `${pct}%`;
+            cell.addEventListener('click', () => {
+                selectedDateStr = dateStr;
+                currentYear = dateObj.getFullYear();
+                currentMonth = dateObj.getMonth();
+                renderAll();
+            });
 
-            const alpha = pct <= 0 ? 0.06 : Math.min(0.92, 0.12 + (pct / 100) * 0.80);
-            rateBadge.style.backgroundColor = `rgba(var(--theme-rgb), ${alpha.toFixed(2)})`;
-            rateBadge.style.borderColor = `rgba(var(--theme-rgb), ${Math.min(1, alpha + 0.15).toFixed(2)})`;
+            return cell;
+        }
 
-            if (pct >= 55) {
-                rateBadge.style.color = '#FFFFFF';
-            } else if (pct > 0) {
-                rateBadge.style.color = 'var(--theme-600)';
-            } else {
-                rateBadge.style.color = '#71717A';
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const weekdayHeader = document.getElementById('calendarWeekdayHeader');
+            const selDateObj = parseDate(selectedDateStr);
+            const todayStr = formatDate(today);
+
+            updateCalendarModeButtonsUI();
+            grid.innerHTML = '';
+
+            if (calendarViewMode === 'day') {
+                // D (일간 보기): 선택된 하루 집중 카드
+                weekdayHeader.classList.add('hidden');
+                grid.className = 'grid grid-cols-1';
+
+                document.getElementById('currentYearLabel').textContent = `${selDateObj.getFullYear()}`;
+                document.getElementById('currentMonthTitle').textContent = `${selDateObj.getMonth() + 1}월 ${selDateObj.getDate()}일 (${dayNames[selDateObj.getDay()]})`;
+
+                const mins = studyMinutesMap[selectedDateStr] || 0;
+                const heat = getStudyHeatmapStyle(mins);
+                const dayTasks = getTasksForDate(selectedDateStr, activeSubjectFilter);
+                const doneCount = dayTasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+                const isToday = selectedDateStr === todayStr;
+
+                const dayCard = document.createElement('div');
+                dayCard.className = `rounded-2xl p-4 border-2 border-zinc-900 flex items-center justify-between transition-all ${
+                    heat && heat.isDarkBg ? 'text-white' : 'bg-white text-zinc-900'
+                }`;
+                if (heat) {
+                    dayCard.style.backgroundColor = heat.bg;
+                }
+
+                dayCard.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full ${heat && heat.isDarkBg ? 'bg-white text-zinc-900' : 'bg-theme-500 text-white'} flex items-center justify-center text-base font-extrabold shrink-0">
+                            ${selDateObj.getDate()}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-sm font-extrabold">${fullDayNames[selDateObj.getDay()]}</span>
+                                ${isToday ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${heat && heat.isDarkBg ? 'bg-white/20 text-white' : 'bg-theme-50 text-theme-600'}">TODAY</span>` : ''}
+                            </div>
+                            <p class="text-xs mt-0.5 ${heat && heat.isDarkBg ? 'text-white/80' : 'text-zinc-500'}">
+                                일정 ${doneCount}/${dayTasks.length} 완료 · 공부 ${formatMinutesToText(mins)}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-extrabold ${heat && heat.isDarkBg ? 'text-white' : 'text-theme-600'}">
+                            ${dayTasks.length > 0 ? Math.round((doneCount / dayTasks.length) * 100) : 0}%
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(dayCard);
+                return;
+            }
+
+            weekdayHeader.classList.remove('hidden');
+            grid.className = 'grid grid-cols-7 gap-1.5';
+
+            if (calendarViewMode === 'week') {
+                // W (주간 보기): 선택된 날짜가 속한 일~토 7일
+                const sunday = new Date(selDateObj);
+                sunday.setDate(selDateObj.getDate() - selDateObj.getDay());
+                const saturday = new Date(sunday);
+                saturday.setDate(sunday.getDate() + 6);
+
+                document.getElementById('currentYearLabel').textContent = `${sunday.getFullYear()}`;
+                document.getElementById('currentMonthTitle').textContent = sunday.getMonth() === saturday.getMonth()
+                    ? `${sunday.getMonth() + 1}월 ${sunday.getDate()}~${saturday.getDate()}일`
+                    : `${sunday.getMonth() + 1}월 ${sunday.getDate()}일~${saturday.getMonth() + 1}월 ${saturday.getDate()}일`;
+
+                for (let i = 0; i < 7; i++) {
+                    const iterDate = new Date(sunday);
+                    iterDate.setDate(sunday.getDate() + i);
+                    grid.appendChild(createCalendarDayCell(iterDate, todayStr, 'h-20'));
+                }
+                return;
+            }
+
+            // M (월간 보기): 한 달 전체 달력
+            document.getElementById('currentYearLabel').textContent = `${currentYear}`;
+            document.getElementById('currentMonthTitle').textContent = `${currentMonth + 1}월`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-16';
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(currentYear, currentMonth, day);
+                grid.appendChild(createCalendarDayCell(dateObj, todayStr, 'h-16'));
             }
         }
 
@@ -1411,130 +1744,135 @@
             }
             saveState();
             studyTimeModal.classList.add('hidden');
-            renderCalendar();
-            renderDailyTasks();
-            renderDdayAndRateHeader();
+            renderAll();
         });
 
         // --- 공부시간 비례 배경색 계산 ---
         function getStudyHeatmapStyle(mins) {
             if (!mins || mins <= 0) return null;
             let alpha = 0.14;
-            if (mins >= 480) alpha = 0.82;
-            else if (mins >= 300) alpha = 0.52;
-            else if (mins >= 120) alpha = 0.30;
-            else alpha = 0.14;
-
-            const isDarkBg = alpha >= 0.52;
+            let isDarkBg = false;
+            if (mins >= 360) {
+                alpha = 0.82;
+                isDarkBg = true;
+            } else if (mins >= 180) {
+                alpha = 0.52;
+                isDarkBg = true;
+            } else if (mins >= 60) {
+                alpha = 0.30;
+            }
             return {
                 bg: `rgba(var(--theme-rgb), ${alpha})`,
                 isDarkBg
             };
         }
 
-        // --- 타일형 캘린더 렌더링 ---
-        function renderCalendar() {
-            const grid = document.getElementById('calendarGrid');
-            document.getElementById('currentYearLabel').textContent = `${currentYear}`;
-            document.getElementById('currentMonthTitle').textContent = `${currentMonth + 1}월`;
-            grid.innerHTML = '';
+        // --- 선택된 날짜의 할 일 및 한 줄 메모 렌더링 ---
+        function renderDailyTasks() {
+            const listContainer = document.getElementById('dailyTaskList');
+            const titleEl = document.getElementById('selectedDateTitle');
+            const progressEl = document.getElementById('dailyProgressText');
+            const memoInput = document.getElementById('dailyMemoInput');
+            const studyTimeBadge = document.getElementById('dailyStudyTimeBadge');
 
-            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-            const todayStr = formatDate(today);
+            const dateObj = parseDate(selectedDateStr);
+            const m = dateObj.getMonth() + 1;
+            const d = dateObj.getDate();
+            const dayName = dayNames[dateObj.getDay()];
+            titleEl.textContent = `${m}월 ${d}일 (${dayName})`;
 
-            for (let i = 0; i < firstDay; i++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'h-16';
-                grid.appendChild(emptyCell);
+            const mins = studyMinutesMap[selectedDateStr] || 0;
+            studyTimeBadge.textContent = formatMinutesToText(mins);
+
+            const tasks = getTasksForDate(selectedDateStr, activeSubjectFilter);
+            const completedCount = tasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+            progressEl.textContent = `${completedCount} / ${tasks.length} 완료`;
+
+            memoInput.value = dailyMemos[selectedDateStr] || '';
+
+            listContainer.innerHTML = '';
+
+            if (tasks.length === 0) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'py-10 text-center bg-white border border-dashed border-zinc-200 rounded-2xl';
+                emptyDiv.innerHTML = `<p class="text-xs font-medium text-zinc-400">일정이 없습니다</p>`;
+                listContainer.appendChild(emptyDiv);
+                return;
             }
 
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dateObj = new Date(currentYear, currentMonth, day);
-                const dateStr = formatDate(dateObj);
-                const dayTasks = getTasksForDate(dateStr, activeSubjectFilter);
-                const isSelected = dateStr === selectedDateStr;
-                const isToday = dateStr === todayStr;
-                const hasTasks = dayTasks.length > 0;
-                const mins = studyMinutesMap[dateStr] || 0;
-                const heat = getStudyHeatmapStyle(mins);
+            tasks.forEach(task => {
+                const isChecked = task.kind === 'todo' ? task.done : !!completedTasks[task.taskKey];
 
-                const cell = document.createElement('button');
-                cell.type = 'button';
-
-                let borderClass = 'border border-zinc-100';
-                if (isSelected) {
-                    borderClass = 'border-2 border-zinc-900';
-                } else if (hasTasks || heat) {
-                    borderClass = 'border border-zinc-300/80';
-                }
-
-                const textColorClass = heat && heat.isDarkBg ? 'text-white' : 'text-zinc-800';
-                cell.className = `h-16 rounded-2xl p-1.5 flex flex-col items-start justify-between text-left transition-all overflow-hidden bg-white ${borderClass} ${textColorClass}`;
-
-                if (heat) {
-                    cell.style.backgroundColor = heat.bg;
-                }
-
-                const topRow = document.createElement('div');
-                topRow.className = 'w-full flex items-center justify-between';
-
-                const numSpan = document.createElement('span');
-                numSpan.className = `text-xs font-extrabold leading-none ${
-                    heat && heat.isDarkBg
-                        ? 'text-white'
-                        : isToday
-                            ? 'text-theme-600'
-                            : 'text-zinc-800'
+                const item = document.createElement('div');
+                item.className = `p-3.5 rounded-2xl border transition-colors flex items-center gap-3 ${
+                    isChecked ? 'bg-zinc-50 border-zinc-100' : 'bg-white border-zinc-200/80'
                 }`;
-                numSpan.textContent = day;
-                topRow.appendChild(numSpan);
 
-                if (isToday) {
-                    const todayDot = document.createElement('span');
-                    todayDot.className = `w-1.5 h-1.5 rounded-full ${heat && heat.isDarkBg ? 'bg-white' : 'bg-theme-500'}`;
-                    topRow.appendChild(todayDot);
-                }
+                const subjectBadgeHtml = task.subject
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-50 text-theme-600">${task.subject}</span>`
+                    : '';
 
-                cell.appendChild(topRow);
+                const typeBadgeHtml = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600">${task.type}</span>`;
 
-                const previewBox = document.createElement('div');
-                previewBox.className = 'w-full space-y-0.5 overflow-hidden';
+                const actionBtnsHtml = task.kind === 'plan'
+                    ? `<div class="flex items-center gap-1 shrink-0">
+                           <button type="button" class="log-actual-btn text-[11px] font-bold text-theme-600 bg-theme-50 active:bg-theme-100 px-2.5 py-1.5 rounded-lg">기록</button>
+                           <button type="button" class="postpone-btn text-[11px] font-semibold text-zinc-500 bg-zinc-100 active:bg-zinc-200 px-2.5 py-1.5 rounded-lg">미루기</button>
+                       </div>`
+                    : `<button type="button" class="delete-todo-btn p-1.5 text-zinc-300 hover:text-rose-500 rounded-lg shrink-0">
+                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                           </svg>
+                       </button>`;
 
-                if (hasTasks) {
-                    dayTasks.slice(0, 2).forEach(t => {
-                        const isDone = t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey];
-                        const line = document.createElement('div');
-                        const subTextClass = heat && heat.isDarkBg
-                            ? (isDone ? 'line-through text-white/60' : 'text-white font-semibold')
-                            : (isDone ? 'line-through text-zinc-400' : 'text-zinc-700 font-medium');
-                        const dotColorClass = heat && heat.isDarkBg
-                            ? 'bg-white'
-                            : (isDone ? 'bg-zinc-300' : 'bg-theme-500');
+                item.innerHTML = `
+                    <input type="checkbox" id="${task.taskKey}" class="custom-checkbox" ${isChecked ? 'checked' : ''}>
+                    <label for="${task.taskKey}" class="flex-1 cursor-pointer select-none min-w-0">
+                        <div class="flex items-center flex-wrap gap-1 mb-0.5">
+                            ${subjectBadgeHtml}
+                            ${typeBadgeHtml}
+                            <span class="text-sm font-bold text-zinc-800 truncate">${task.title}</span>
+                        </div>
+                        ${task.rangeText ? `<p class="text-xs font-semibold text-theme-600">${task.rangeText}</p>` : ''}
+                    </label>
+                    ${actionBtnsHtml}
+                `;
 
-                        line.className = `text-[9px] leading-tight truncate flex items-center gap-0.5 ${subTextClass}`;
-                        line.innerHTML = `<span class="w-1 h-1 rounded-xs shrink-0 ${dotColorClass}"></span><span class="truncate">${t.title}</span>`;
-                        previewBox.appendChild(line);
-                    });
-                    if (dayTasks.length > 2) {
-                        const more = document.createElement('div');
-                        more.className = `text-[8px] font-bold leading-none ${heat && heat.isDarkBg ? 'text-white/90' : 'text-theme-600'}`;
-                        more.textContent = `+${dayTasks.length - 2}`;
-                        previewBox.appendChild(more);
+                const checkbox = item.querySelector('input');
+                checkbox.addEventListener('change', (e) => {
+                    if (task.kind === 'todo') {
+                        const list = singleTodos[selectedDateStr] || [];
+                        const target = list.find(td => td.id === task.todoId);
+                        if (target) target.done = e.target.checked;
+                    } else {
+                        if (e.target.checked) {
+                            completedTasks[task.taskKey] = true;
+                        } else {
+                            delete completedTasks[task.taskKey];
+                            delete actualLogs[task.taskKey];
+                        }
                     }
-                }
-
-                cell.appendChild(previewBox);
-
-                cell.addEventListener('click', () => {
-                    selectedDateStr = dateStr;
-                    renderCalendar();
-                    renderDailyTasks();
-                    renderDdayAndRateHeader();
+                    saveState();
+                    renderAll();
                 });
 
-                grid.appendChild(cell);
-            }
+                if (task.kind === 'plan') {
+                    item.querySelector('.log-actual-btn').addEventListener('click', () => {
+                        openActualLogModal(task);
+                    });
+                    item.querySelector('.postpone-btn').addEventListener('click', () => {
+                        postponePlanTask(task.planId, selectedDateStr);
+                    });
+                } else {
+                    item.querySelector('.delete-todo-btn').addEventListener('click', () => {
+                        singleTodos[selectedDateStr] = (singleTodos[selectedDateStr] || []).filter(td => td.id !== task.todoId);
+                        saveState();
+                        renderAll();
+                    });
+                }
+
+                listContainer.appendChild(item);
+            });
         }
 
         // --- 실제 학습량(초과/미달) 모달 제어 ---
@@ -1610,122 +1948,708 @@
             actualLogModal.classList.add('hidden');
             renderAll();
         });
+        // --- 오늘 하루 요약 카드 렌더링 (다크 히트맵 & 2x2 통계 타일) ---
+        function computeStreakAndTotals() {
+            const activeDateSet = new Set();
 
-        // --- 선택된 날짜 할 일, 공부시간 배지 및 한 줄 메모 렌더링 ---
-        function renderDailyTasks() {
-            const listContainer = document.getElementById('dailyTaskList');
-            const numEl = document.getElementById('selectedDateNum');
-            const subEl = document.getElementById('selectedDateSub');
-            const timeBadgeEl = document.getElementById('dailyStudyTimeBadge');
+            Object.keys(studyMinutesMap).forEach(d => {
+                if ((studyMinutesMap[d] || 0) > 0) activeDateSet.add(d);
+            });
+            Object.keys(completedTasks).forEach(k => {
+                if (completedTasks[k]) activeDateSet.add(k.split('_')[0]);
+            });
+            Object.keys(singleTodos).forEach(d => {
+                if ((singleTodos[d] || []).some(t => t.done)) activeDateSet.add(d);
+            });
 
+            // 연속 학습일 계산 (선택된 날짜 기준 역산)
+            let currentStreak = 0;
+            let checkCursor = parseDate(selectedDateStr);
+            while (activeDateSet.has(formatDate(checkCursor))) {
+                currentStreak++;
+                checkCursor.setDate(checkCursor.getDate() - 1);
+            }
+
+            // 최장 연속 학습일 및 첫 시작일 계산
+            const sortedDates = Array.from(activeDateSet).sort();
+            let longestStreak = 0;
+            let run = 0;
+            let prevTime = null;
+
+            sortedDates.forEach(dStr => {
+                const t = parseDate(dStr).getTime();
+                if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
+                    run++;
+                } else {
+                    run = 1;
+                }
+                if (run > longestStreak) longestStreak = run;
+                prevTime = t;
+            });
+
+            // 누적 완료 건수 (Total Check-Ins)
+            const planCheckCount = Object.keys(completedTasks).filter(k => completedTasks[k]).length;
+            let todoCheckCount = 0;
+            Object.values(singleTodos).forEach(arr => {
+                todoCheckCount += arr.filter(t => t.done).length;
+            });
+            const totalCheckIns = planCheckCount + todoCheckCount;
+
+            return {
+                currentStreak,
+                longestStreak,
+                totalCheckIns,
+                firstDateStr: sortedDates.length > 0 ? sortedDates[0] : null
+            };
+        }
+
+        function renderDailySummaryCard() {
             const dateObj = parseDate(selectedDateStr);
+            const y = dateObj.getFullYear();
             const m = dateObj.getMonth() + 1;
             const d = dateObj.getDate();
             const fullDay = fullDayNames[dateObj.getDay()];
 
-            numEl.textContent = d;
-            subEl.textContent = `${m}월 ${fullDay}`;
+            document.getElementById('summaryCardDateSub').textContent = `${y}년 ${m}월 ${d}일 ${fullDay}`;
+            document.getElementById('summaryCardTitle').textContent = selectedDateStr === formatDate(today)
+                ? '오늘의 공부 기록'
+                : `${m}월 ${d}일 공부 기록`;
+            document.getElementById('summaryCardDday').textContent = getDdayLabelText();
+
+            // 1. 최근 16주 잔디 히트맵 그리드 (월요일 시작 7행 × 16열)
+            const heatmapGrid = document.getElementById('summaryHeatmapGrid');
+            heatmapGrid.innerHTML = '';
+
+            const refDate = parseDate(selectedDateStr);
+            const dayFromMon = (refDate.getDay() + 6) % 7; // 월=0 .. 일=6
+            const endSunday = new Date(refDate);
+            endSunday.setDate(refDate.getDate() + (6 - dayFromMon));
+
+            const startMonday = new Date(endSunday);
+            startMonday.setDate(endSunday.getDate() - (16 * 7 - 1));
+
+            document.getElementById('summaryHeatmapRange').textContent =
+                `${startMonday.getMonth() + 1}월 ${startMonday.getDate()}일 — ${endSunday.getMonth() + 1}월 ${endSunday.getDate()}일`;
+
+            for (let i = 0; i < 16 * 7; i++) {
+                const cellDate = new Date(startMonday);
+                cellDate.setDate(startMonday.getDate() + i);
+                const cStr = formatDate(cellDate);
+
+                const cMins = studyMinutesMap[cStr] || 0;
+                const cTasks = getTasksForDate(cStr, '전체');
+                const cDone = cTasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+
+                let levelAlpha = 0;
+                if (cMins >= 360 || (cTasks.length > 0 && cDone === cTasks.length && cDone >= 2)) {
+                    levelAlpha = 0.95;
+                } else if (cMins >= 180 || cDone >= 2) {
+                    levelAlpha = 0.65;
+                } else if (cMins > 0 || cDone >= 1) {
+                    levelAlpha = 0.35;
+                }
+
+                const dot = document.createElement('div');
+                const isSelectedCell = cStr === selectedDateStr;
+                dot.className = `w-full h-[10px] rounded-[3px] transition-all ${isSelectedCell ? 'ring-1.5 ring-zinc-900' : ''}`;
+                if (levelAlpha > 0) {
+                    dot.style.backgroundColor = `rgba(var(--theme-rgb), ${levelAlpha})`;
+                } else {
+                    dot.style.backgroundColor = '#E4E4E7';
+                }
+                heatmapGrid.appendChild(dot);
+            }
+
+            // 2. 2x2 핵심 지표 업데이트
+            const stats = computeStreakAndTotals();
+            document.getElementById('summaryStreakNum').textContent = stats.currentStreak;
+            document.getElementById('summaryLongestStreak').textContent = `최장 기록: ${stats.longestStreak}일`;
+
+            document.getElementById('summaryTotalCheckins').textContent = stats.totalCheckIns;
+            if (stats.firstDateStr) {
+                const fObj = parseDate(stats.firstDateStr);
+                document.getElementById('summaryStartedDate').textContent = `시작일: ${fObj.getMonth() + 1}월 ${fObj.getDate()}일`;
+            } else {
+                document.getElementById('summaryStartedDate').textContent = '시작일: -';
+            }
 
             const mins = studyMinutesMap[selectedDateStr] || 0;
-            timeBadgeEl.textContent = formatMinutesToText(mins);
+            const h = Math.floor(mins / 60);
+            const remM = String(mins % 60).padStart(2, '0');
+            document.getElementById('summaryCardStudyTime').textContent = `${h}:${remM}`;
+            document.getElementById('summaryStudyTimeSub').textContent = formatMinutesToText(mins);
 
-            const tasks = getTasksForDate(selectedDateStr, activeSubjectFilter);
+            const tasks = getTasksForDate(selectedDateStr, '전체');
+            const totalCount = tasks.length;
+            const doneCount = tasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+            const ratePct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
 
-            listContainer.innerHTML = '';
+            document.getElementById('summaryCardRate').textContent = `${ratePct}%`;
+            document.getElementById('summaryGoalProgressBar').style.width = `${ratePct}%`;
+            document.getElementById('summaryDoneBadge').textContent = `${doneCount} / ${totalCount}`;
+
+            // 3. 하단 Records 리스트
+            const listEl = document.getElementById('summaryCardItemsList');
+            listEl.innerHTML = '';
 
             if (tasks.length === 0) {
-                const emptyDiv = document.createElement('div');
-                emptyDiv.className = 'py-10 text-center bg-white border border-dashed border-zinc-200 rounded-2xl';
-                emptyDiv.innerHTML = `<p class="text-xs font-medium text-zinc-400">등록된 일정이 없습니다</p>`;
-                listContainer.appendChild(emptyDiv);
+                listEl.innerHTML = `<p class="text-xs text-zinc-400 py-5 text-center bg-zinc-50/70 border border-dashed border-zinc-200 rounded-2xl">등록된 학습 일정이 없습니다</p>`;
             } else {
                 tasks.forEach(task => {
-                    const isChecked = task.kind === 'todo' ? task.done : !!completedTasks[task.taskKey];
-
-                    const item = document.createElement('div');
-                    item.className = `p-3.5 rounded-2xl border transition-colors flex items-center gap-3 ${
-                        isChecked ? 'bg-zinc-100/70 border-zinc-100' : 'bg-white border-zinc-200/80'
-                    }`;
-
-                    const actionBtnHtml = task.kind === 'plan'
-                        ? `<div class="flex items-center gap-1 shrink-0">
-                            <button type="button" class="log-actual-btn text-[11px] font-bold text-theme-600 bg-theme-50 active:bg-theme-100 px-2.5 py-1 rounded-full border border-theme-200">기록</button>
-                            <button type="button" class="postpone-btn text-[11px] font-semibold text-zinc-500 active:bg-zinc-100 px-2.5 py-1 rounded-full border border-zinc-200">미루기</button>
-                           </div>`
-                        : `<button type="button" class="del-todo-btn p-1 text-zinc-300 hover:text-rose-500 shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                           </button>`;
-
-                    const subjectBadgeHtml = task.subject
-                        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-theme-50 text-theme-600 shrink-0">${task.subject}</span>`
-                        : '';
-
-                    const isDiffLogged = task.kind === 'plan' && task.loggedAmount !== undefined && task.loggedAmount !== task.plannedAmount;
-                    const rangeColorClass = isDiffLogged
-                        ? (task.loggedAmount > task.plannedAmount ? 'text-theme-600' : 'text-rose-500')
-                        : 'text-theme-600';
-
-                    item.innerHTML = `
-                        <input type="checkbox" id="${task.taskKey}" class="custom-checkbox" ${isChecked ? 'checked' : ''}>
-                        <label for="${task.taskKey}" class="flex-1 cursor-pointer select-none min-w-0">
-                            <div class="flex items-center gap-1.5 ${task.rangeText ? 'mb-0.5' : ''}">
-                                ${subjectBadgeHtml}
-                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-zinc-100 text-zinc-500 shrink-0">${task.type}</span>
-                                <span class="text-sm font-bold text-zinc-800 truncate">${task.title}</span>
-                            </div>
-                            ${task.rangeText ? `<p class="text-xs font-semibold ${rangeColorClass}">${task.rangeText}</p>` : ''}
-                        </label>
-                        ${actionBtnHtml}
+                    const isDone = task.kind === 'todo' ? task.done : !!completedTasks[task.taskKey];
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2.5 px-4 py-3 rounded-2xl bg-white border border-zinc-200/80';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-extrabold shrink-0 ${
+                                isDone ? 'bg-theme-500 text-white' : 'border border-zinc-300 bg-zinc-50 text-transparent'
+                            }">✓</span>
+                            ${task.subject ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-50 text-theme-600 shrink-0">${task.subject}</span>` : ''}
+                            <span class="text-xs font-bold truncate ${isDone ? 'text-zinc-900' : 'text-zinc-400'}">${task.title}</span>
+                        </div>
+                        <span class="text-[11px] font-semibold shrink-0 ${isDone ? 'text-theme-600' : 'text-zinc-400'}">${task.rangeText || (isDone ? '완료' : '예정')}</span>
                     `;
-
-                    const checkbox = item.querySelector('input');
-                    checkbox.addEventListener('change', (e) => {
-                        if (task.kind === 'todo') {
-                            const list = singleTodos[selectedDateStr] || [];
-                            const target = list.find(t => t.id === task.todoId);
-                            if (target) target.done = e.target.checked;
-                        } else {
-                            if (e.target.checked) {
-                                completedTasks[task.taskKey] = true;
-                                if (actualLogs[task.taskKey] === undefined) {
-                                    actualLogs[task.taskKey] = task.plannedAmount;
-                                }
-                            } else {
-                                delete completedTasks[task.taskKey];
-                                delete actualLogs[task.taskKey];
-                            }
-                        }
-                        saveState();
-                        renderCalendar();
-                        renderDailyTasks();
-                        renderDdayAndRateHeader();
-                    });
-
-                    if (task.kind === 'plan') {
-                        item.querySelector('.log-actual-btn').addEventListener('click', () => {
-                            openActualLogModal(task);
-                        });
-                        item.querySelector('.postpone-btn').addEventListener('click', () => {
-                            postponePlanTask(task.planId, selectedDateStr);
-                        });
-                    } else {
-                        item.querySelector('.del-todo-btn').addEventListener('click', () => {
-                            singleTodos[selectedDateStr] = (singleTodos[selectedDateStr] || []).filter(t => t.id !== task.todoId);
-                            saveState();
-                            renderCalendar();
-                            renderDailyTasks();
-                            renderDdayAndRateHeader();
-                        });
-                    }
-
-                    listContainer.appendChild(item);
+                    listEl.appendChild(row);
                 });
             }
 
-            const memoInput = document.getElementById('dailyMemoInput');
-            memoInput.value = dailyMemos[selectedDateStr] || '';
+            // 4. 한 줄 회고
+            const memoText = (dailyMemos[selectedDateStr] || '').trim();
+            const memoEl = document.getElementById('summaryCardMemo');
+            if (memoText) {
+                memoEl.textContent = memoText;
+                memoEl.className = 'text-xs text-zinc-700 font-medium leading-relaxed whitespace-pre-line';
+            } else {
+                memoEl.textContent = '작성된 메모가 없습니다.';
+                memoEl.className = 'text-xs text-zinc-400 leading-relaxed';
+            }
+        }
+
+        // 요약 카드 날짜 이동 및 복사
+        document.getElementById('summaryPrevDayBtn').addEventListener('click', () => {
+            const d = parseDate(selectedDateStr);
+            d.setDate(d.getDate() - 1);
+            selectedDateStr = formatDate(d);
+            currentYear = d.getFullYear();
+            currentMonth = d.getMonth();
+            renderAll();
+        });
+
+        document.getElementById('summaryNextDayBtn').addEventListener('click', () => {
+            const d = parseDate(selectedDateStr);
+            d.setDate(d.getDate() + 1);
+            selectedDateStr = formatDate(d);
+            currentYear = d.getFullYear();
+            currentMonth = d.getMonth();
+            renderAll();
+        });
+
+        document.getElementById('summaryTodayBtn').addEventListener('click', () => {
+            selectedDateStr = formatDate(today);
+            currentYear = today.getFullYear();
+            currentMonth = today.getMonth();
+            renderAll();
+        });
+
+        // --- 오늘 요약 카드 고해상도 PNG 사진 생성 및 저장 ---
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + w, y, x + w, y + h, radius);
+            ctx.arcTo(x + w, y + h, x, y + h, radius);
+            ctx.arcTo(x, y + h, x, y, radius);
+            ctx.arcTo(x, y, x + w, y, radius);
+            ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const paragraphs = String(text || '').split('\n');
+            const lines = [];
+            paragraphs.forEach(para => {
+                if (!para) {
+                    lines.push('');
+                    return;
+                }
+                let line = '';
+                for (let i = 0; i < para.length; i++) {
+                    const testLine = line + para[i];
+                    if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+                        lines.push(line);
+                        line = para[i];
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line) lines.push(line);
+            });
+            return lines;
+        }
+
+        function truncateCanvasText(ctx, text, maxWidth) {
+            const str = String(text || '');
+            if (ctx.measureText(str).width <= maxWidth) return str;
+            let trimmed = str;
+            while (trimmed.length > 0 && ctx.measureText(trimmed + '…').width > maxWidth) {
+                trimmed = trimmed.slice(0, -1);
+            }
+            return trimmed + '…';
+        }
+
+        let saveSummaryImgTimer = null;
+        document.getElementById('saveSummaryImageBtn').addEventListener('click', async () => {
+            const labelEl = document.getElementById('saveSummaryBtnLabel');
+            try {
+                const themeObj = THEMES[appSettings.theme] || THEMES.mint;
+                const dateObj = parseDate(selectedDateStr);
+                const y = dateObj.getFullYear();
+                const m = dateObj.getMonth() + 1;
+                const d = dateObj.getDate();
+                const fullDay = fullDayNames[dateObj.getDay()];
+
+                const titleText = selectedDateStr === formatDate(today)
+                    ? '오늘의 공부 기록'
+                    : `${m}월 ${d}일 공부 기록`;
+                const dateSubText = `${y}년 ${m}월 ${d}일 ${fullDay}`;
+                const ddayText = getDdayLabelText();
+
+                const stats = computeStreakAndTotals();
+                const mins = studyMinutesMap[selectedDateStr] || 0;
+                const h = Math.floor(mins / 60);
+                const remM = String(mins % 60).padStart(2, '0');
+                const studyClockText = `${h}:${remM}`;
+                const studySubText = formatMinutesToText(mins);
+
+                const tasks = getTasksForDate(selectedDateStr, '전체');
+                const totalCount = tasks.length;
+                const doneCount = tasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+                const ratePct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+                const memoText = (dailyMemos[selectedDateStr] || '').trim();
+
+                // 캔버스 기본 설정 (440px 기준 2.5x 고해상도)
+                const scale = 2.5;
+                const W = 440;
+                const pad = 26;
+                const innerW = W - pad * 2;
+
+                const tempCanvas = document.createElement('canvas');
+                const tCtx = tempCanvas.getContext('2d');
+                tCtx.font = '500 13px "Noto Sans KR", sans-serif';
+                const memoLines = memoText ? wrapCanvasText(tCtx, memoText, innerW - 32).slice(0, 4) : [];
+
+                const displayTasks = tasks.slice(0, 8);
+                const extraTasksCount = Math.max(0, tasks.length - displayTasks.length);
+
+                // 동적 전체 높이 계산
+                let totalH = 28; // 상단 여백
+                totalH += 36; // 타이틀 + D-Day 배지
+                totalH += 16;
+                totalH += 156; // 잔디 히트맵 카드
+                totalH += 14;
+                totalH += 256; // 2x2 통계 카드 (122 * 2 + 12)
+                totalH += 22;
+                totalH += 28; // Records 헤더
+                if (displayTasks.length === 0) {
+                    totalH += 52;
+                } else {
+                    totalH += displayTasks.length * 46 + (displayTasks.length - 1) * 8;
+                    if (extraTasksCount > 0) totalH += 24;
+                }
+                if (memoLines.length > 0) {
+                    totalH += 16 + (42 + memoLines.length * 19);
+                }
+                totalH += 34; // 하단 브랜드 워터마크 및 여백
+
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(W * scale);
+                canvas.height = Math.round(totalH * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.scale(scale, scale);
+
+                // 전체 화이트 카드 배경
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, W, totalH);
+
+                let curY = 28;
+
+                // 1. 상단 헤더 (점 + 타이틀 + D-Day 배지)
+                ctx.fillStyle = themeObj.c500;
+                ctx.beginPath();
+                ctx.arc(pad + 5, curY + 14, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#18181B';
+                ctx.font = '800 18px "Noto Sans KR", sans-serif';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(titleText, pad + 17, curY + 14);
+
+                ctx.font = '800 11px "Noto Sans KR", sans-serif';
+                const badgeTextW = ctx.measureText(ddayText).width;
+                const badgeW = badgeTextW + 20;
+                const badgeH = 24;
+                const badgeX = W - pad - badgeW;
+                const badgeY = curY + 2;
+
+                drawRoundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 12);
+                ctx.fillStyle = themeObj.c50;
+                ctx.fill();
+                ctx.strokeStyle = themeObj.c200;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.fillStyle = themeObj.c600;
+                ctx.textAlign = 'center';
+                ctx.fillText(ddayText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 0.5);
+                ctx.textAlign = 'left';
+
+                curY += 36 + 14;
+
+                // 2. 잔디 히트맵 카드 (최근 16주)
+                const heatCardH = 156;
+                drawRoundedRectPath(ctx, pad, curY, innerW, heatCardH, 22);
+                ctx.fillStyle = '#FAFAFA';
+                ctx.fill();
+                ctx.strokeStyle = '#E4E4E7';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                const dayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+                ctx.fillStyle = '#A1A1AA';
+                ctx.font = '700 9px "Noto Sans KR", sans-serif';
+                for (let r = 0; r < 7; r++) {
+                    ctx.fillText(dayLetters[r], pad + 16, curY + 22 + r * 14);
+                }
+
+                const refDate = parseDate(selectedDateStr);
+                const dayFromMon = (refDate.getDay() + 6) % 7;
+                const endSunday = new Date(refDate);
+                endSunday.setDate(refDate.getDate() + (6 - dayFromMon));
+                const startMonday = new Date(endSunday);
+                startMonday.setDate(endSunday.getDate() - (16 * 7 - 1));
+
+                const gridStartX = pad + 32;
+                const gridStartY = curY + 16;
+                const gridAvailW = innerW - 48;
+                const cellGap = 4;
+                const cellW = (gridAvailW - cellGap * 15) / 16;
+                const cellH = 10;
+
+                for (let i = 0; i < 16 * 7; i++) {
+                    const col = Math.floor(i / 7);
+                    const row = i % 7;
+                    const cellDate = new Date(startMonday);
+                    cellDate.setDate(startMonday.getDate() + i);
+                    const cStr = formatDate(cellDate);
+
+                    const cMins = studyMinutesMap[cStr] || 0;
+                    const cTasks = getTasksForDate(cStr, '전체');
+                    const cDone = cTasks.filter(t => t.kind === 'todo' ? t.done : !!completedTasks[t.taskKey]).length;
+
+                    let levelAlpha = 0;
+                    if (cMins >= 360 || (cTasks.length > 0 && cDone === cTasks.length && cDone >= 2)) {
+                        levelAlpha = 0.95;
+                    } else if (cMins >= 180 || cDone >= 2) {
+                        levelAlpha = 0.65;
+                    } else if (cMins > 0 || cDone >= 1) {
+                        levelAlpha = 0.35;
+                    }
+
+                    const cx = gridStartX + col * (cellW + cellGap);
+                    const cy = gridStartY + row * (cellH + 4);
+
+                    drawRoundedRectPath(ctx, cx, cy, cellW, cellH, 3);
+                    ctx.fillStyle = levelAlpha > 0
+                        ? `rgba(${themeObj.rgb}, ${levelAlpha})`
+                        : '#E4E4E7';
+                    ctx.fill();
+
+                    if (cStr === selectedDateStr) {
+                        ctx.strokeStyle = '#18181B';
+                        ctx.lineWidth = 1.5;
+                        ctx.stroke();
+                    }
+                }
+
+                // 히트맵 하단 구분선 및 날짜 텍스트
+                ctx.beginPath();
+                ctx.moveTo(pad + 16, curY + 122);
+                ctx.lineTo(W - pad - 16, curY + 122);
+                ctx.strokeStyle = '#E4E4E7';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                const rangeStr = `${startMonday.getMonth() + 1}월 ${startMonday.getDate()}일 — ${endSunday.getMonth() + 1}월 ${endSunday.getDate()}일`;
+                ctx.fillStyle = '#A1A1AA';
+                ctx.font = '600 11px "Noto Sans KR", sans-serif';
+                ctx.fillText(rangeStr, pad + 16, curY + 139);
+
+                ctx.fillStyle = '#3F3F46';
+                ctx.font = '700 11px "Noto Sans KR", sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(dateSubText, W - pad - 16, curY + 139);
+                ctx.textAlign = 'left';
+
+                curY += heatCardH + 14;
+
+                // 3. 2x2 핵심 지표 타일
+                const tileGap = 12;
+                const tileW = (innerW - tileGap) / 2;
+                const tileH = 122;
+
+                const startedLabel = stats.firstDateStr
+                    ? `시작일: ${parseDate(stats.firstDateStr).getMonth() + 1}월 ${parseDate(stats.firstDateStr).getDate()}일`
+                    : '시작일: -';
+
+                const tiles = [
+                    { title: '연속 학습', value: `${stats.currentStreak}`, sub: `최장 기록: ${stats.longestStreak}일`, isBar: false },
+                    { title: '누적 완료', value: `${stats.totalCheckIns}`, sub: startedLabel, isBar: false },
+                    { title: '공부시간', value: studyClockText, sub: studySubText, isBar: false },
+                    { title: '달성률', value: `${ratePct}%`, sub: '', isBar: true, pct: ratePct }
+                ];
+
+                tiles.forEach((tile, idx) => {
+                    const col = idx % 2;
+                    const row = Math.floor(idx / 2);
+                    const tx = pad + col * (tileW + tileGap);
+                    const ty = curY + row * (tileH + tileGap);
+
+                    drawRoundedRectPath(ctx, tx, ty, tileW, tileH, 22);
+                    ctx.fillStyle = '#FAFAFA';
+                    ctx.fill();
+                    ctx.strokeStyle = '#E4E4E7';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    // 타이틀
+                    ctx.fillStyle = themeObj.c500;
+                    ctx.beginPath();
+                    ctx.arc(tx + 18, ty + 22, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#52525B';
+                    ctx.font = '700 12px "Noto Sans KR", sans-serif';
+                    ctx.fillText(tile.title, tx + 27, ty + 22);
+
+                    // 대형 숫자
+                    ctx.fillStyle = themeObj.c600;
+                    ctx.font = '800 32px "Noto Sans KR", sans-serif';
+                    ctx.fillText(tile.value, tx + 16, ty + 66);
+
+                    // 하단 서브 또는 진행 바
+                    if (tile.isBar) {
+                        const barX = tx + 16;
+                        const barY = ty + 98;
+                        const barW = tileW - 32;
+                        const barH = 6;
+                        drawRoundedRectPath(ctx, barX, barY, barW, barH, 3);
+                        ctx.fillStyle = '#E4E4E7';
+                        ctx.fill();
+
+                        if (tile.pct > 0) {
+                            const fillW = Math.max(6, (barW * tile.pct) / 100);
+                            drawRoundedRectPath(ctx, barX, barY, fillW, barH, 3);
+                            ctx.fillStyle = themeObj.c500;
+                            ctx.fill();
+                        }
+                    } else {
+                        ctx.fillStyle = '#A1A1AA';
+                        ctx.font = '500 11px "Noto Sans KR", sans-serif';
+                        ctx.fillText(tile.sub, tx + 16, ty + 100);
+                    }
+                });
+
+                curY += tileH * 2 + tileGap + 22;
+
+                // 4. Records 섹션
+                ctx.fillStyle = '#18181B';
+                ctx.font = '800 16px "Noto Sans KR", sans-serif';
+                ctx.fillText('Records', pad, curY + 10);
+
+                const countPillText = `${doneCount} / ${totalCount}`;
+                ctx.font = '800 11px "Noto Sans KR", sans-serif';
+                const pillW = ctx.measureText(countPillText).width + 18;
+                drawRoundedRectPath(ctx, W - pad - pillW, curY - 1, pillW, 22, 11);
+                ctx.fillStyle = '#18181B';
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.textAlign = 'center';
+                ctx.fillText(countPillText, W - pad - pillW / 2, curY + 10.5);
+                ctx.textAlign = 'left';
+
+                curY += 28;
+
+                if (displayTasks.length === 0) {
+                    drawRoundedRectPath(ctx, pad, curY, innerW, 48, 16);
+                    ctx.fillStyle = '#FAFAFA';
+                    ctx.fill();
+                    ctx.strokeStyle = '#E4E4E7';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#A1A1AA';
+                    ctx.font = '500 12px "Noto Sans KR", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('등록된 학습 일정이 없습니다', W / 2, curY + 24);
+                    ctx.textAlign = 'left';
+                    curY += 52;
+                } else {
+                    displayTasks.forEach((task, idx) => {
+                        const isDone = task.kind === 'todo' ? task.done : !!completedTasks[task.taskKey];
+                        const rowH = 44;
+
+                        drawRoundedRectPath(ctx, pad, curY, innerW, rowH, 14);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                        ctx.strokeStyle = '#E4E4E7';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+
+                        // 체크 아이콘 박스
+                        const chkX = pad + 14;
+                        const chkY = curY + 14;
+                        drawRoundedRectPath(ctx, chkX, chkY, 16, 16, 5);
+                        if (isDone) {
+                            ctx.fillStyle = themeObj.c500;
+                            ctx.fill();
+                            ctx.strokeStyle = '#FFFFFF';
+                            ctx.lineWidth = 2;
+                            ctx.beginPath();
+                            ctx.moveTo(chkX + 4, chkY + 8.5);
+                            ctx.lineTo(chkX + 7, chkY + 11.5);
+                            ctx.lineTo(chkX + 12.5, chkY + 5);
+                            ctx.stroke();
+                        } else {
+                            ctx.fillStyle = '#FAFAFA';
+                            ctx.fill();
+                            ctx.strokeStyle = '#D4D4D8';
+                            ctx.lineWidth = 1.2;
+                            ctx.stroke();
+                        }
+
+                        let textStartX = chkX + 24;
+
+                        // 과목 뱃지
+                        if (task.subject) {
+                            ctx.font = '700 10px "Noto Sans KR", sans-serif';
+                            const subW = ctx.measureText(task.subject).width + 12;
+                            drawRoundedRectPath(ctx, textStartX, curY + 13, subW, 18, 5);
+                            ctx.fillStyle = themeObj.c50;
+                            ctx.fill();
+                            ctx.fillStyle = themeObj.c600;
+                            ctx.fillText(task.subject, textStartX + 6, curY + 22.5);
+                            textStartX += subW + 6;
+                        }
+
+                        // 우측 분량/상태 텍스트
+                        const rightText = task.rangeText || (isDone ? '완료' : '예정');
+                        ctx.font = '600 11px "Noto Sans KR", sans-serif';
+                        const rightW = ctx.measureText(rightText).width;
+                        ctx.fillStyle = isDone ? themeObj.c600 : '#A1A1AA';
+                        ctx.textAlign = 'right';
+                        ctx.fillText(rightText, W - pad - 14, curY + 22.5);
+                        ctx.textAlign = 'left';
+
+                        // 할 일 제목 (말줄임)
+                        const availTitleW = (W - pad - 14 - rightW - 10) - textStartX;
+                        ctx.font = '700 12px "Noto Sans KR", sans-serif';
+                        ctx.fillStyle = isDone ? '#18181B' : '#A1A1AA';
+                        const safeTitle = truncateCanvasText(ctx, task.title, Math.max(40, availTitleW));
+                        ctx.fillText(safeTitle, textStartX, curY + 22.5);
+
+                        curY += rowH + (idx < displayTasks.length - 1 ? 8 : 0);
+                    });
+
+                    if (extraTasksCount > 0) {
+                        curY += 16;
+                        ctx.fillStyle = '#A1A1AA';
+                        ctx.font = '600 11px "Noto Sans KR", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(`외 ${extraTasksCount}개의 일정이 더 있습니다`, W / 2, curY);
+                        ctx.textAlign = 'left';
+                        curY += 8;
+                    }
+                }
+
+                // 5. 한 줄 회고 카드 (작성된 경우만 표시)
+                if (memoLines.length > 0) {
+                    curY += 16;
+                    const memoBoxH = 42 + memoLines.length * 19;
+                    drawRoundedRectPath(ctx, pad, curY, innerW, memoBoxH, 16);
+                    ctx.fillStyle = '#FAFAFA';
+                    ctx.fill();
+                    ctx.strokeStyle = '#E4E4E7';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#A1A1AA';
+                    ctx.font = '700 11px "Noto Sans KR", sans-serif';
+                    ctx.fillText('오늘의 한 줄 회고', pad + 16, curY + 18);
+
+                    ctx.fillStyle = '#3F3F46';
+                    ctx.font = '500 12.5px "Noto Sans KR", sans-serif';
+                    memoLines.forEach((line, lIdx) => {
+                        ctx.fillText(line, pad + 16, curY + 39 + lIdx * 19);
+                    });
+                    curY += memoBoxH;
+                }
+
+                // 하단 워터마크
+                ctx.fillStyle = '#D4D4D8';
+                ctx.font = '700 10px "Noto Sans KR", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('STUDY PLANNER', W / 2, totalH - 14);
+                ctx.textAlign = 'left';
+
+                // 이미지 파일 변환 및 다운로드/공유 처리
+                const fileName = `study_summary_${selectedDateStr}.png`;
+                canvas.toBlob(async (blob) => {
+                    if (!blob) return;
+                    const file = new File([blob], fileName, { type: 'image/png' });
+
+                    // 모바일 환경에서 사진 앱 저장/공유 시트 지원 시 우선 시도
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({
+                                files: [file],
+                                title: titleText
+                            });
+                            labelEl.textContent = '카드 사진이 준비되었습니다!';
+                        } catch (shareErr) {
+                            // 사용자가 공유 창을 닫은 경우 일반 다운로드로 폴백하지 않음
+                            if (shareErr && shareErr.name !== 'AbortError') {
+                                triggerPngDownload(blob, fileName);
+                                labelEl.textContent = '카드 사진이 저장되었습니다!';
+                            }
+                        }
+                    } else {
+                        triggerPngDownload(blob, fileName);
+                        labelEl.textContent = '카드 사진이 저장되었습니다!';
+                    }
+
+                    clearTimeout(saveSummaryImgTimer);
+                    saveSummaryImgTimer = setTimeout(() => {
+                        labelEl.textContent = '오늘 요약 카드 사진 저장하기';
+                    }, 1800);
+                }, 'image/png');
+            } catch (err) {
+                labelEl.textContent = '이미지 생성 중 오류가 발생했습니다';
+                clearTimeout(saveSummaryImgTimer);
+                saveSummaryImgTimer = setTimeout(() => {
+                    labelEl.textContent = '오늘 요약 카드 사진 저장하기';
+                }, 1800);
+            }
+        });
+
+        function triggerPngDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         // --- 통계 모달 렌더링 ---
@@ -1795,7 +2719,7 @@
             }, 1200);
         });
 
-        // --- 전체 교재·인강 뷰 렌더링 (깔끔한 요약 카드 + 클릭 시 상세 모달 오픈) ---
+        // --- 전체 교재·인강 뷰 렌더링 ---
         function renderAllPlans() {
             const filterBar = document.getElementById('plansSubjectFilterBar');
             filterBar.innerHTML = '';
@@ -2029,6 +2953,7 @@
             renderSubjectFilterChips();
             renderDailyTasks();
             renderAllPlans();
+            renderDailySummaryCard();
         }
 
         function openEditPlanModal(plan) {
@@ -2065,7 +2990,7 @@
             document.getElementById('addPlanModal').classList.remove('hidden');
         }
 
-        // --- 양방향 실시간 자동 계산 미리보기 (하루 분량 <-> 목표 종료일) ---
+        // --- 양방향 실시간 자동 계산 미리보기 ---
         function updateAutoEndPreview() {
             const mode = document.querySelector('input[name="endMode"]:checked').value;
             const previewEl = document.getElementById('autoEndPreview');
@@ -2131,21 +3056,14 @@
         document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
         document.getElementById('headerDdayBadge').addEventListener('click', openSettingsModal);
         document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-            applyTheme(appSettings.theme);
             document.getElementById('settingsModal').classList.add('hidden');
         });
 
         document.querySelectorAll('.theme-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 tempSelectedTheme = btn.dataset.theme;
-                applyTheme(tempSelectedTheme);
                 updateThemeSelectionUI();
             });
-        });
-
-        document.getElementById('clearDdayBtn').addEventListener('click', () => {
-            document.getElementById('ddayTitleInput').value = '';
-            document.getElementById('ddayDateInput').value = '';
         });
 
         document.getElementById('saveSettingsBtn').addEventListener('click', () => {
@@ -2158,8 +3076,18 @@
             document.getElementById('settingsModal').classList.add('hidden');
         });
 
-        // --- 오늘의 한 줄 메모 자동 저장 ---
-        let memoTimer = null;
+        document.getElementById('clearDdayBtn').addEventListener('click', () => {
+            appSettings.ddayTitle = '';
+            appSettings.ddayDate = '';
+            document.getElementById('ddayTitleInput').value = '';
+            document.getElementById('ddayDateInput').value = '';
+            saveState();
+            renderAll();
+            document.getElementById('settingsModal').classList.add('hidden');
+        });
+
+        // 오늘의 한 줄 메모 자동 저장
+        let memoSaveTimer = null;
         document.getElementById('dailyMemoInput').addEventListener('input', (e) => {
             const val = e.target.value;
             if (val.trim() === '') {
@@ -2168,16 +3096,47 @@
                 dailyMemos[selectedDateStr] = val;
             }
             saveState();
+            renderDailySummaryCard();
+
             const indicator = document.getElementById('memoSavedIndicator');
             indicator.classList.remove('opacity-0');
-            clearTimeout(memoTimer);
-            memoTimer = setTimeout(() => {
+            clearTimeout(memoSaveTimer);
+            memoSaveTimer = setTimeout(() => {
                 indicator.classList.add('opacity-0');
-            }, 1200);
+            }, 1000);
         });
 
-        // --- 월 이동 이벤트 ---
+        // --- D / W / M 달력 보기 전환 및 이전/다음 이동 이벤트 ---
+        document.querySelectorAll('.cal-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                calendarViewMode = btn.dataset.calMode;
+                const sel = parseDate(selectedDateStr);
+                currentYear = sel.getFullYear();
+                currentMonth = sel.getMonth();
+                renderCalendar();
+                renderDdayAndRateHeader();
+            });
+        });
+
         document.getElementById('prevMonthBtn').addEventListener('click', () => {
+            if (calendarViewMode === 'day') {
+                const d = parseDate(selectedDateStr);
+                d.setDate(d.getDate() - 1);
+                selectedDateStr = formatDate(d);
+                currentYear = d.getFullYear();
+                currentMonth = d.getMonth();
+                renderAll();
+                return;
+            }
+            if (calendarViewMode === 'week') {
+                const d = parseDate(selectedDateStr);
+                d.setDate(d.getDate() - 7);
+                selectedDateStr = formatDate(d);
+                currentYear = d.getFullYear();
+                currentMonth = d.getMonth();
+                renderAll();
+                return;
+            }
             currentMonth--;
             if (currentMonth < 0) {
                 currentMonth = 11;
@@ -2188,6 +3147,24 @@
         });
 
         document.getElementById('nextMonthBtn').addEventListener('click', () => {
+            if (calendarViewMode === 'day') {
+                const d = parseDate(selectedDateStr);
+                d.setDate(d.getDate() + 1);
+                selectedDateStr = formatDate(d);
+                currentYear = d.getFullYear();
+                currentMonth = d.getMonth();
+                renderAll();
+                return;
+            }
+            if (calendarViewMode === 'week') {
+                const d = parseDate(selectedDateStr);
+                d.setDate(d.getDate() + 7);
+                selectedDateStr = formatDate(d);
+                currentYear = d.getFullYear();
+                currentMonth = d.getMonth();
+                renderAll();
+                return;
+            }
             currentMonth++;
             if (currentMonth > 11) {
                 currentMonth = 0;
@@ -2201,34 +3178,43 @@
             currentYear = today.getFullYear();
             currentMonth = today.getMonth();
             selectedDateStr = formatDate(today);
-            renderCalendar();
-            renderDailyTasks();
-            renderDdayAndRateHeader();
+            renderAll();
         });
 
-        // --- 하단 탭 전환 ---
+        // --- 하단 탭 전환 (달력 / 교재·인강 / 오늘 요약) ---
         const tabCalendar = document.getElementById('tabCalendar');
         const tabPlans = document.getElementById('tabPlans');
+        const tabSummary = document.getElementById('tabSummary');
         const calendarViewContainer = document.getElementById('calendarViewContainer');
         const plansView = document.getElementById('plansView');
+        const summaryView = document.getElementById('summaryView');
 
-        tabCalendar.addEventListener('click', () => {
-            tabCalendar.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold';
-            tabPlans.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium';
-            calendarViewContainer.classList.remove('hidden');
-            plansView.classList.add('hidden');
-            renderCalendar();
-            renderDailyTasks();
-            renderDdayAndRateHeader();
-        });
+        function switchBottomTab(activeTabName) {
+            const activeClass = 'flex-1 py-3 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold';
+            const inactiveClass = 'flex-1 py-3 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium';
 
-        tabPlans.addEventListener('click', () => {
-            tabPlans.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-theme-600 font-bold';
-            tabCalendar.className = 'flex-1 py-3.5 flex flex-col items-center justify-center gap-1 text-zinc-400 font-medium';
-            calendarViewContainer.classList.add('hidden');
-            plansView.classList.remove('hidden');
-            renderAllPlans();
-        });
+            tabCalendar.className = activeTabName === 'calendar' ? activeClass : inactiveClass;
+            tabPlans.className = activeTabName === 'plans' ? activeClass : inactiveClass;
+            tabSummary.className = activeTabName === 'summary' ? activeClass : inactiveClass;
+
+            calendarViewContainer.classList.toggle('hidden', activeTabName !== 'calendar');
+            plansView.classList.toggle('hidden', activeTabName !== 'plans');
+            summaryView.classList.toggle('hidden', activeTabName !== 'summary');
+
+            if (activeTabName === 'calendar') {
+                renderCalendar();
+                renderDailyTasks();
+                renderDdayAndRateHeader();
+            } else if (activeTabName === 'plans') {
+                renderAllPlans();
+            } else if (activeTabName === 'summary') {
+                renderDailySummaryCard();
+            }
+        }
+
+        tabCalendar.addEventListener('click', () => switchBottomTab('calendar'));
+        tabPlans.addEventListener('click', () => switchBottomTab('plans'));
+        tabSummary.addEventListener('click', () => switchBottomTab('summary'));
 
         // --- 계획 추가 모달 이벤트 ---
         const addPlanModal = document.getElementById('addPlanModal');
